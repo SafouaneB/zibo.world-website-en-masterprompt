@@ -1,5 +1,8 @@
-"""Original sound design, synthesised from scratch with NumPy. No samples, so nothing to license."""
+"""Sound design: effects synthesised with NumPy, plus CC0 field recordings from assets/sound (see assets/CREDITS.md)."""
+import subprocess
 import wave
+from functools import lru_cache
+from pathlib import Path
 import numpy as np
 
 SR = 48000
@@ -19,6 +22,38 @@ def band(x, lo, hi):
 
 def norm(x, p=.9):
     return x / (np.abs(x).max() + 1e-9) * p
+
+
+@lru_cache
+def recording(name):
+    """A field recording as stereo samples, peak-normalised."""
+    p = Path(__file__).parent / 'assets' / 'sound' / f'{name}.ogg'
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(p), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'])
+    x = np.frombuffer(raw, '<f4').reshape(-1, 2).copy()
+    return x / np.abs(x).max() * .9
+
+
+def looped(name, n):
+    """A recording stretched to n samples by overlapping repeats."""
+    x = recording(name)
+    k = SR // 2
+    ramp = np.linspace(0, 1, k)[:, None]
+    while len(x) < n:
+        y = recording(name)
+        x = np.concatenate([x[:-k], x[-k:] * (1 - ramp) + y[:k] * ramp, y[k:]])
+    return x[:n]
+
+
+def drone(m, total):
+    """Low, slow chord that swells between start and end; stays under the weather."""
+    t = T(total)
+    x = np.zeros(len(t))
+    for i, (semi, g) in enumerate(((0, 1), (7, .55), (12, .5), (14, .28), (19, .22), (24, .12))):
+        f = 440 * 2 ** ((m['key'] + semi - 69) / 12)
+        for d in (-.12, .13):
+            x += g * np.sin(2 * np.pi * (f + d) * t + i) * (1 + .25 * np.sin(2 * np.pi * (.07 + .023 * i) * t + i))
+    env = np.interp(t, [m['start'], m['start'] + 2.2, m['end'] - 1.2, m['end']], [0, 1, 1, 0])
+    return norm(x * env, .5)
 
 
 def whoosh():
@@ -135,12 +170,26 @@ def mix(concept, voice=()):
     """Return stereo float audio. voice: [(start, mono samples at SR)]."""
     d = concept['seconds']
     n = int(d * SR)
-    fx, bed = np.zeros((n, 2)), music(concept['music'], d) * concept['music']['gain'] if concept.get('music') else np.zeros(n)
+    fx, bed = np.zeros((n, 2)), (drone if concept['music'].get('style') == 'drone' else music)(concept['music'], d) * concept['music']['gain'] if concept.get('music') else np.zeros(n)
     for a in concept.get('ambience', []):
-        assert a['sound'] == 'rain', f"unknown ambience {a['sound']}"
         px, py = zip(*a['points'])
-        bed = bed + rain(d) * np.interp(np.arange(n) / SR, px, py)
+        level = np.interp(np.arange(n) / SR, px, py)
+        if a.get('file'):
+            y = looped(a['file'], n)
+            if a.get('to_hz'):
+                y = np.stack([band(y[:, c], a.get('from_hz', 30), a['to_hz']) for c in (0, 1)], 1)
+            fx += norm(y, .6) * level[:, None]
+        else:
+            assert a['sound'] == 'rain', f"unknown ambience {a['sound']}"
+            bed = bed + rain(d) * level
     for i, e in enumerate(concept['events']):
+        if e.get('file'):
+            s = int(e['at'] * SR)
+            y = recording(e['file'])[:int(min(e.get('for', 99), d - e['at']) * SR)] * e['gain']
+            k = min(len(y), int(e.get('fade', .4) * SR))
+            y[-k:] = y[-k:] * np.linspace(1, 0, k)[:, None]
+            fx[s:s + len(y)] += y
+            continue
         name, rev = e['sound'].removesuffix('_reversed'), e['sound'].endswith('_reversed')
         y = LIB[name]() * e['gain']
         y = y[::-1] if rev else y

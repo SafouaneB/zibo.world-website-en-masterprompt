@@ -1,0 +1,18 @@
+# Free assets used in the films
+
+Everything here is CC0 (public domain): free for commercial use, no attribution required. Listed so you can prove it.
+
+| File | Source |
+| --- | --- |
+| `hand.npz` | "Hand - Realistic", Blender Studio Human Base Meshes 1.4.1, CC0 |
+| `hdri/warehouse.exr` | `@pmndrs/assets` 1.7.0 (npm), CC0 |
+| `sound/thunder-crack.ogg` | Freesound 328391, davidhrivnak, CC0 |
+| `sound/thunder-clap.ogg` | Freesound 244693, pabloepc, CC0 |
+| `sound/thunder-near.ogg` | Freesound 336314, supercell10, CC0 |
+| `sound/thunder-far.ogg` | Freesound 193333, soundman9826, CC0 |
+| `sound/rain-window.ogg` | Freesound 202636, jongrubbs, CC0 |
+| `sound/rain-open.ogg` | Freesound 139094, jinmenju, CC0 |
+| `sound/wind.ogg` | Freesound 180328, Aeonemi, CC0 |
+| `sound/dial.ogg` | Freesound 412546, hmilleo (Nikon FM2 shutter dial), CC0 |
+
+The sounds were taken from the FSD50K dataset, which records each clip's licence.

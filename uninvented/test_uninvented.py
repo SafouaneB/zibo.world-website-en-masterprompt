@@ -41,8 +41,15 @@ class Studio(unittest.TestCase):
                     self.assertLessEqual(a['to'], b['at'])
                 self.assertLessEqual(c['lines'][-1]['to'], c['seconds'])
                 self.assertEqual(sum(bool(l.get('title')) for l in c['lines']), 1)
-                for x in c['events']:
-                    self.assertIn(x['sound'].removesuffix('_reversed'), sound.LIB)
+                for x in c['events'] + c['ambience']:
+                    if x.get('file'):
+                        self.assertTrue((store.ROOT / 'assets' / 'sound' / f"{x['file']}.ogg").exists())
+                        self.assertIn(x['file'] + '.ogg', (store.ROOT / 'assets' / 'CREDITS.md').read_text())
+                    else:
+                        self.assertIn(x['sound'].removesuffix('_reversed'), {*sound.LIB, 'rain'})
+                self.assertRegex(' '.join(c['captions'].values()).lower(), "fictional|doesn't exist")
+                if c.get('look') == 'film':
+                    self.assertIn('fictional', c['disclosure'].lower())
                 self.assertLessEqual(len(c['captions']['youtube_title']), 100)
                 self.assertLessEqual(len(edit.caption(c, 'instagram')), 2200)
                 src = (store.ROOT / 'scenes' / f"{c['slug']}.py").read_text()

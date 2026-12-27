@@ -35,7 +35,7 @@ def place(lines, clips):
     return out
 
 
-def speak(lines, engine='auto', voice='bm_george'):
+def speak(lines, engine='auto', voice='bm_george', speed=1.0):
     """Return (engine used, [(start, samples)])."""
     if engine == 'auto':
         engine = 'kokoro' if kokoro_ready() else 'none'
@@ -49,7 +49,7 @@ def speak(lines, engine='auto', voice='bm_george'):
         from kokoro_onnx import Kokoro
         k = Kokoro(str(MODEL), str(VOICES))
         for l in lines:
-            x, sr = k.create(l['vo'], voice=voice, speed=1.0, lang='en-gb' if voice[0] == 'b' else 'en-us')
+            x, sr = k.create(l['vo'], voice=voice, speed=speed, lang='en-gb' if voice[0] == 'b' else 'en-us')
             out.append((l['at'], resample(x, sr)))
     elif engine == 'flite':
         with tempfile.TemporaryDirectory() as d:

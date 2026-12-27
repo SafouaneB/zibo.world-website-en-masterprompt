@@ -3,7 +3,8 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from . import sound, voice
 
 ROOT = Path(__file__).parent
@@ -50,8 +51,54 @@ def overlay(img, concept, t):
     return img
 
 
+def soften(x, r):
+    return np.asarray(Image.fromarray(x).filter(ImageFilter.GaussianBlur(r)))
+
+
+def grade(img, i):
+    """Lens and film: highlights bloom, corners fall off, blacks keep a trace of blue, fine moving grain."""
+    x = np.asarray(img.convert('RGB'), 'f4') / 255
+    lum = x.max(2, keepdims=True)
+    hot = (x * np.clip((lum - .72) / .28, 0, 1) ** 1.5 * 255).astype('u1')
+    small = np.asarray(Image.fromarray(hot).resize((W // 4, H // 4), Image.BOX))
+    glow = sum(g * np.asarray(Image.fromarray(soften(small, r)).resize((W, H), Image.BICUBIC), 'f4') / 255 for r, g in ((3, .30), (12, .28), (45, .30)))
+    x = 1 - (1 - x) * (1 - np.clip(glow, 0, 1))
+    yy, xx = np.mgrid[-1:1:H * 1j, -1:1:W * 1j].astype('f4')
+    x *= (1 - .26 * np.clip(xx ** 2 * .55 + yy ** 2 * .75, 0, 1.3) ** 1.5)[..., None]
+    x = np.clip(x, 0, 1)
+    x = x + (1 - x) ** 6 * np.array([.004, .008, .015], 'f4')
+    g = np.random.default_rng(i).normal(0, 1, (H, W)).astype('f4')
+    x += g[..., None] * .013 * (1 - .6 * x)
+    return Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype('u1')).convert('RGBA')
+
+
+def film_type(img, concept, t):
+    """Quiet, centred type with a soft shadow, and the disclosure on every frame."""
+    layer, shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)), Image.new('L', (W, H), 0)
+    d, s = ImageDraw.Draw(layer), ImageDraw.Draw(shade)
+
+    def put(text, y, size, face, a):
+        f = font(face, size)
+        d.text((W / 2, y), text, font=f, fill=(255, 255, 255, int(255 * a)), anchor='mm')
+        s.text((W / 2, y), text, font=f, fill=int(255 * a), anchor='mm', stroke_width=5)
+    put(concept['disclosure'], 205, 32, 'HankenGrotesk-Medium', .86)
+    for l in concept['lines']:
+        if l['at'] <= t < l['to']:
+            a = min(ease((t - l['at']) / .7), min(1, (l['to'] - t) / .3)) if l['to'] < concept['seconds'] else ease((t - l['at']) / .7)
+            if l.get('title'):
+                put(l['text'], 330, 138, 'HankenGrotesk-Light', a)
+                put(l['sub'], 432, 40, 'HankenGrotesk-Medium', a)
+            else:
+                put(l['text'], 320, 74, 'HankenGrotesk-Light', a)
+    k = shade.resize((W // 2, H // 2)).filter(ImageFilter.GaussianBlur(9)).resize((W, H)).point(lambda v: int(min(255, v * 1.5) * .62))
+    img = Image.composite(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, k)
+    return Image.alpha_composite(img, layer)
+
+
 def frame_image(concept, frames, i):
     img = Image.open(frames / f'{i:05d}.png').convert('RGBA').resize((W, H), Image.LANCZOS)
+    if concept.get('look') == 'film':
+        return film_type(grade(img, i), concept, i / FPS).convert('RGB')
     return overlay(img, concept, i / FPS).convert('RGB')
 
 
@@ -76,7 +123,7 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     missing = [i for i in range(n) if not (frames / f'{i:05d}.png').exists()]
     if missing:
         raise RuntimeError(f'{len(missing)} of {n} frames are not rendered yet')
-    used, vo = voice.speak(concept['lines'], engine)
+    used, vo = voice.speak(concept['lines'], engine, speed=concept.get('voice_speed', 1.0))
     if vo and vo[-1][0] + len(vo[-1][1]) / sound.SR > concept['seconds']:
         raise RuntimeError('The voice runs past the end of the film; shorten a "vo" line')
     wav = frames / 'mix.wav'
@@ -84,7 +131,7 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     slug = f"{concept['number']:03d}-{concept['slug']}"
     mp4, tmp = out / f'{slug}.mp4', out / f'.{slug}.part.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(wav),
-                          '-vf', 'noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '24M',
+                          '-vf', ('' if concept.get('look') == 'film' else 'noise=alls=3:allf=t,') + 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '16M', '-bufsize', '32M',
                           '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'acompressor=threshold=-24dB:ratio=3:attack=4:release=150:makeup=4,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=-1.5dB:level=false', '-ar', '48000',
                           '-c:a', 'aac', '-b:a', '192k', '-t', str(concept['seconds']), '-movflags', '+faststart', str(tmp)], stdin=subprocess.PIPE)
     try:

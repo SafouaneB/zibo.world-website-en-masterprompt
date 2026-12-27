@@ -1,27 +1,289 @@
 {
-  "slug": "rainjar", "number": 2, "name": "RAIN JAR",
-  "tagline": "Weather, for your desk.",
-  "seconds": 13.0, "accent": "#E4412F",
-  "lines": [
-    {"at": 0.0, "to": 2.6,  "text": "This jar has\nweather in it.", "vo": "This jar has weather in it."},
-    {"at": 2.75, "to": 4.1, "text": "Turn the lid."},
-    {"at": 4.3, "to": 6.3,  "text": "Bad day?\nMatch it.", "vo": "Bad day? Match it.", "vo_at": 4.6},
-    {"at": 6.5, "to": 7.7,  "text": "Turn it again."},
-    {"at": 9.5, "to": 12.7, "title": true, "text": "RAIN JAR", "sub": "Uninvented No. 002", "vo": "Rain Jar. Not invented. Yet."}
-  ],
-  "events": [
-    {"at": 3.05, "sound": "ratchet", "gain": 0.8}, {"at": 4.35, "sound": "thunder", "gain": 0.55},
-    {"at": 5.25, "sound": "thunder", "gain": 0.35}, {"at": 6.5, "sound": "thunder", "gain": 0.3},
-    {"at": 6.65, "sound": "ratchet", "gain": 0.8}, {"at": 7.5, "sound": "shimmer", "gain": 0.5},
-    {"at": 10.65, "sound": "ratchet", "gain": 0.5}
-  ],
-  "music": {"bpm": 96, "key": 60, "start": 7.5, "end": 12.6, "gain": 0.4, "soft": true},
-  "ambience": [{"sound": "rain", "points": [[0, 0.25], [3.6, 0.25], [4.2, 0.8], [7.0, 0.8], [7.7, 0], [11.4, 0], [13, 0.25]]}],
-  "captions": {
-    "tiktok": "Rain, storm or snow: which one lives on your desk? 🌧️⚡❄️ RAIN JAR, Uninvented No. 002. It doesn't exist. Yet.",
-    "instagram": "RAIN JAR. Weather, for your desk.\n\nTurn the lid for a storm. Turn it again for snow.\n\nUninvented No. 002. A product that doesn't exist, yet. Which setting are you today?",
-    "youtube_title": "A jar with its own weather",
-    "youtube": "Turn the lid for a storm, turn it again for snow. Uninvented No. 002: a fictional product, animated in 3D."
+ "slug": "rainjar",
+ "number": 2,
+ "name": "RAIN JAR",
+ "tagline": "Weather, kept in glass.",
+ "seconds": 16.5,
+ "accent": "#c9ccd1",
+ "look": "film",
+ "disclosure": "Fictional concept. Not a real product.",
+ "voice_speed": 0.9,
+ "lines": [
+  {
+   "at": 1.85,
+   "to": 3.8, "vo_at": 1.7,
+   "text": "A thunderstorm, kept in glass.",
+   "vo": "A thunderstorm. Kept in glass."
   },
-  "hashtags": ["uninvented", "productdesign", "blender3d", "cozy", "satisfying"]
+  {
+   "at": 4.45,
+   "to": 6.3,
+   "text": "Turn for storm.",
+   "vo": "Turn, for storm.",
+   "vo_at": 4.35
+  },
+  {
+   "at": 9.05,
+   "to": 10.65,
+   "text": "Condensation included.",
+   "vo": "Condensation included.",
+   "vo_at": 9.0
+  },
+  {
+   "at": 10.95,
+   "to": 13.3,
+   "text": "Turn again for snow.",
+   "vo": "Turn again, for snow.",
+   "vo_at": 11.9
+  },
+  {
+   "at": 14.35,
+   "to": 16.5,
+   "title": true,
+   "text": "Rain Jar",
+   "sub": "Uninvented No. 002",
+   "vo": "Rain Jar. A fictional concept.",
+   "vo_at": 14.3
+  }
+ ],
+ "events": [
+  {
+   "at": 0.0,
+   "file": "thunder-crack",
+   "gain": 1.0,
+   "for": 4.0,
+   "fade": 2.6
+  },
+  {
+   "at": 0.85,
+   "file": "thunder-clap",
+   "gain": 0.35,
+   "for": 3,
+   "fade": 1.8
+  },
+  {
+   "at": 5.18,
+   "file": "dial",
+   "gain": 0.3
+  },
+  {
+   "at": 5.28,
+   "file": "dial",
+   "gain": 0.36
+  },
+  {
+   "at": 5.37,
+   "file": "dial",
+   "gain": 0.4
+  },
+  {
+   "at": 5.46,
+   "file": "dial",
+   "gain": 0.42
+  },
+  {
+   "at": 5.55,
+   "file": "dial",
+   "gain": 0.42
+  },
+  {
+   "at": 5.65,
+   "file": "dial",
+   "gain": 0.38
+  },
+  {
+   "at": 5.8,
+   "file": "dial",
+   "gain": 0.55
+  },
+  {
+   "at": 11.17,
+   "file": "dial",
+   "gain": 0.32
+  },
+  {
+   "at": 11.27,
+   "file": "dial",
+   "gain": 0.38
+  },
+  {
+   "at": 11.36,
+   "file": "dial",
+   "gain": 0.42
+  },
+  {
+   "at": 11.45,
+   "file": "dial",
+   "gain": 0.42
+  },
+  {
+   "at": 11.54,
+   "file": "dial",
+   "gain": 0.38
+  },
+  {
+   "at": 11.68,
+   "file": "dial",
+   "gain": 0.55
+  },
+  {
+   "at": 6.75,
+   "file": "thunder-crack",
+   "gain": 0.95,
+   "for": 5,
+   "fade": 3
+  },
+  {
+   "at": 7.75,
+   "file": "thunder-near",
+   "gain": 0.7,
+   "for": 4.5,
+   "fade": 3
+  },
+  {
+   "at": 9.35,
+   "file": "thunder-far",
+   "gain": 0.35,
+   "for": 3.4,
+   "fade": 2
+  },
+  {
+   "at": 10.25,
+   "file": "thunder-far",
+   "gain": 0.4,
+   "for": 3.2,
+   "fade": 2.2
+  }
+ ],
+ "ambience": [
+  {
+   "file": "rain-open",
+   "from_hz": 60,
+   "to_hz": 12000,
+   "points": [
+    [
+     0,
+     0.55
+    ],
+    [
+     1.55,
+     0.55
+    ],
+    [
+     1.65,
+     0.1
+    ],
+    [
+     5.4,
+     0.1
+    ],
+    [
+     6.5,
+     0.42
+    ],
+    [
+     8.75,
+     0.5
+    ],
+    [
+     8.85,
+     0.28
+    ],
+    [
+     10.75,
+     0.28
+    ],
+    [
+     10.85,
+     0.2
+    ],
+    [
+     11.3,
+     0.18
+    ],
+    [
+     11.9,
+     0
+    ]
+   ]
+  },
+  {
+   "file": "rain-window",
+   "from_hz": 60,
+   "to_hz": 9000,
+   "points": [
+    [
+     0,
+     0.1
+    ],
+    [
+     8.7,
+     0.12
+    ],
+    [
+     8.9,
+     0.42
+    ],
+    [
+     10.75,
+     0.42
+    ],
+    [
+     10.9,
+     0.12
+    ],
+    [
+     11.8,
+     0
+    ]
+   ]
+  },
+  {
+   "file": "wind",
+   "from_hz": 40,
+   "to_hz": 1400,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     11.6,
+     0
+    ],
+    [
+     12.4,
+     0.2
+    ],
+    [
+     14,
+     0.22
+    ],
+    [
+     16.4,
+     0.05
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "drone",
+  "key": 38,
+  "start": 1.6,
+  "end": 16.5,
+  "gain": 0.34
+ },
+ "captions": {
+  "tiktok": "A thunderstorm you can turn on with one hand. ⛈️ Rain, storm or snow? RAIN JAR, Uninvented No. 002. Fictional concept, 100% CGI.",
+  "instagram": "RAIN JAR. A thunderstorm, kept in glass.\n\nTurn for storm. Turn again for snow. Condensation included.\n\nUninvented No. 002. A fictional concept made in CGI, not a real product. Which setting would you leave it on?",
+  "youtube_title": "A thunderstorm, kept in glass (fictional concept)",
+  "youtube": "Turn the dial for a storm, turn it again for snow. RAIN JAR, Uninvented No. 002: a fictional product concept, made entirely in CGI."
+ },
+ "hashtags": [
+  "uninvented",
+  "productdesign",
+  "cgi",
+  "blender3d",
+  "conceptdesign"
+ ]
 }
