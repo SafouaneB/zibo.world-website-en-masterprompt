@@ -9,3 +9,7 @@ preview
 *.key
 __pycache__
 .DS_Store
+
+# UNINVENTED working data (frames, database, backups)
+uninvented/data
+.venv

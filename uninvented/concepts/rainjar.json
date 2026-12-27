@@ -1,0 +1,27 @@
+{
+  "slug": "rainjar", "number": 2, "name": "RAIN JAR",
+  "tagline": "Weather, for your desk.",
+  "seconds": 13.0, "accent": "#E4412F",
+  "lines": [
+    {"at": 0.0, "to": 2.6,  "text": "This jar has\nweather in it.", "vo": "This jar has weather in it."},
+    {"at": 2.75, "to": 4.1, "text": "Turn the lid."},
+    {"at": 4.3, "to": 6.3,  "text": "Bad day? Match it.", "vo": "Bad day? Match it."},
+    {"at": 6.5, "to": 8.8,  "text": "Turn it again."},
+    {"at": 9.0, "to": 12.4, "title": true, "text": "RAIN JAR", "sub": "Uninvented No. 002", "vo": "Rain Jar. Not invented. Yet."}
+  ],
+  "events": [
+    {"at": 3.05, "sound": "ratchet", "gain": 0.8}, {"at": 4.35, "sound": "thunder", "gain": 0.55},
+    {"at": 5.25, "sound": "thunder", "gain": 0.35}, {"at": 6.5, "sound": "thunder", "gain": 0.3},
+    {"at": 6.65, "sound": "ratchet", "gain": 0.8}, {"at": 7.5, "sound": "shimmer", "gain": 0.5},
+    {"at": 10.65, "sound": "ratchet", "gain": 0.5}
+  ],
+  "music": {"bpm": 96, "key": 60, "start": 7.5, "end": 12.6, "gain": 0.4, "soft": true},
+  "ambience": [{"sound": "rain", "points": [[0, 0.25], [3.6, 0.25], [4.2, 0.8], [7.0, 0.8], [7.7, 0], [11.4, 0], [13, 0.25]]}],
+  "captions": {
+    "tiktok": "Rain, storm or snow: which one lives on your desk? 🌧️⚡❄️ RAIN JAR, Uninvented No. 002. It doesn't exist. Yet.",
+    "instagram": "RAIN JAR. Weather, for your desk.\n\nTurn the lid for a storm. Turn it again for snow.\n\nUninvented No. 002. A product that doesn't exist, yet. Which setting are you today?",
+    "youtube_title": "A jar with its own weather",
+    "youtube": "Turn the lid for a storm, turn it again for snow. Uninvented No. 002: a fictional product, animated in 3D."
+  },
+  "hashtags": ["uninvented", "productdesign", "blender3d", "cozy", "satisfying"]
+}
