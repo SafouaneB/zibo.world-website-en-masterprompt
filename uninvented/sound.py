@@ -186,6 +186,8 @@ def mix(concept, voice=()):
         if e.get('file'):
             s = int(e['at'] * SR)
             y = recording(e['file'])[:int(min(e.get('for', 99), d - e['at']) * SR)] * e['gain']
+            if e.get('reverse'):
+                y = y[::-1].copy()
             k = min(len(y), int(e.get('fade', .4) * SR))
             y[-k:] = y[-k:] * np.linspace(1, 0, k)[:, None]
             fx[s:s + len(y)] += y

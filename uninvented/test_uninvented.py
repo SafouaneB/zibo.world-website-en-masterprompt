@@ -57,8 +57,8 @@ class Studio(unittest.TestCase):
 
     def test_sound_has_exact_length_and_never_clips(self):
         c = store.concept('undo')
-        m = sound.mix(c, [(1.0, np.ones(sound.SR) * .5), (12.9, np.ones(sound.SR) * .5)])
-        self.assertEqual(m.shape, (13 * sound.SR, 2))
+        m = sound.mix(c, [(1.0, np.ones(sound.SR) * .5), (c['seconds'] - .1, np.ones(sound.SR) * .5)])
+        self.assertEqual(m.shape, (round(c['seconds'] * sound.SR), 2))
         self.assertLess(np.abs(m).max(), 1)
 
     def test_voice_lines_never_overlap(self):

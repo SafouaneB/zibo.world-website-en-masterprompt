@@ -14,5 +14,9 @@ Everything here is CC0 (public domain): free for commercial use, no attribution 
 | `sound/rain-open.ogg` | Freesound 139094, jinmenju, CC0 |
 | `sound/wind.ogg` | Freesound 180328, Aeonemi, CC0 |
 | `sound/dial.ogg` | Freesound 412546, hmilleo (Nikon FM2 shutter dial), CC0 |
+| `sound/glass-smash.ogg` | Freesound 353626, drmarkreuter, CC0 |
+| `sound/glass-water.ogg` | Freesound 272489, Ferguido, CC0 |
+| `sound/glass-slow.ogg` | Freesound 349905, benjaminharveydesign, CC0 |
+| `sound/splash.ogg` | Freesound 398038, swordofkings128, CC0 |
 
 The sounds were taken from the FSD50K dataset, which records each clip's licence.
