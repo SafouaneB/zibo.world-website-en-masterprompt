@@ -7,7 +7,7 @@ SECONDS = 16.5
 # cuts in film time; mirrored in concepts/rainjar.json
 STRIKE, HERO, DIAL, STORM, GLASS, DIAL2, SNOW, END = 0., 1.6, 4.0, 6.5, 8.8, 10.8, 12.0, 14.0
 TURN1, TURN2 = 5.05, 11.05
-BOLTS = ((0., 0), (.85, 1), (6.75, 1), (7.75, 0), (9.35, 2), (10.25, 1))      # time, shape
+BOLTS = ((0., 0), (.85, 1), (6.75, 1), (7.6, 0), (8.35, 2), (9.35, 2), (10.25, 1))      # time, shape
 FLICKER = (1., .45, .85, .30, .12, .05)
 R, WALL, TOP, FLOOR = .62, .045, 1.80, .20           # outer radius, glass, rim and inner floor heights
 RI = R - WALL
@@ -127,7 +127,7 @@ def weather(t):
     storm = 1. if t < HERO else smooth(TURN1 + .3, STORM + .3, t) * (1 - smooth(TURN2 + .2, SNOW, t))
     snow = smooth(TURN2 + .45, SNOW + .1, t)
     rain = (.22 if t >= HERO else 1.) + (.78 * storm if t >= HERO else 0)
-    return rain * (1 - smooth(TURN2 + .25, SNOW - .1, t)), storm, snow, smooth(SNOW - .3, END + .6, t)
+    return rain * (1 - smooth(TURN2 + .25, SNOW - .1, t)), storm, snow, smooth(SNOW - .4, END + .1, t)
 
 
 def simulate():
@@ -619,7 +619,7 @@ def frame(t):
         o.data.energy = power * dim
     bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .14 * (.35 + .65 * dim)
     for m in st['snow']:
-        m.node_tree.nodes['snow'].outputs[0].default_value = -.15 + 1.2 * cover
+        m.node_tree.nodes['snow'].outputs[0].default_value = -.02 + 1.07 * cover
     a = angle(t)
     st['dial'].rotation_euler[2] = math.radians(a)
     hands = DIAL <= t < STORM or DIAL2 <= t < SNOW
@@ -636,7 +636,7 @@ def frame(t):
     if t < HERO:        # inside the storm: long lens through the glass at water level
         shoot(lin_((-.55, -2.5, .72), (-.42, -2.15, .70), STRIKE, HERO), lin_((.0, 0, .80), (.0, 0, .80), STRIKE, HERO), 75, 6.3, (.02, -.25, .7))
     elif t < DIAL:      # the object on its table
-        shoot(lin_((2.1, -6.6, 1.75), (1.2, -6.2, 1.55), HERO, DIAL), (0, 0, 1.13), 62, 5, (.1, -.5, 1.1))
+        shoot(lin_((2.7, -6.9, 2.15), (.9, -5.7, 1.5), HERO, DIAL), (0, 0, 1.2), 62, 5, (.1, -.5, 1.1))
     elif t < STORM:     # hand on the dial
         shoot(lin_((-1.25, -2.9, 3.25), (-.85, -2.75, 3.15), DIAL, STORM), (.0, -.10, 1.98), 60, 4, (-.05, -.42, 2.02))
     elif t < GLASS:     # low and close as it breaks
@@ -648,8 +648,8 @@ def frame(t):
     elif t < END:       # first snow on the peaks
         shoot(lin_((.75, -2.75, 1.05), (.35, -2.35, .92), SNOW, END), lin_((-.02, 0, .86), (-.04, 0, .74), SNOW, END), 78, 6.3, (-.06, -.2, .7))
     else:               # portrait
-        shoot(lin_((-.9, -7.1, 1.62), (-.35, -6.75, 1.5), END, SECONDS), (0, 0, 1.42), 60, 5, (0, -.5, 1.1))
+        shoot(lin_((-1.3, -7.0, 1.75), (-.3, -6.2, 1.5), END, SECONDS), (0, 0, 1.42), 60, 5, (0, -.5, 1.1))
 
 
 if __name__ == '__main__':
-    run(build, frame, SECONDS)
+    run(build, frame, SECONDS, 16)

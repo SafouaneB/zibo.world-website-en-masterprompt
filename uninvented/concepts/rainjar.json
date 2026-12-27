@@ -134,11 +134,18 @@
    "fade": 3
   },
   {
-   "at": 7.75,
+   "at": 7.6,
    "file": "thunder-near",
    "gain": 0.7,
    "for": 4.5,
    "fade": 3
+  },
+  {
+   "at": 8.35,
+   "file": "thunder-clap",
+   "gain": 0.5,
+   "for": 3,
+   "fade": 2
   },
   {
    "at": 9.35,

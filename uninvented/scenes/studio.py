@@ -168,13 +168,13 @@ def aim(loc, tgt, lens=50, fstop=0):
         c.data.dof.focus_distance = (Vector(tgt) - Vector(loc)).length
 
 
-def run(build, frame, seconds):
+def run(build, frame, seconds, spp=8):
     """argv: <out dir> [--only f,f,..] [--scale pct] [--spp n]. Skips finished frames, so a stopped render resumes."""
     a = sys.argv[1:]
     out = a[0]
     opt = {a[i][2:]: a[i + 1] for i in range(1, len(a) - 1, 2)}
     os.makedirs(out, exist_ok=True)
-    build(int(opt.get('spp', 8)), int(opt.get('scale', 60)))
+    build(int(opt.get('spp', spp)), int(opt.get('scale', 60)))
     n = round(seconds * FPS)
     for f in ([int(x) for x in opt['only'].split(',')] if 'only' in opt else range(n)):
         p = os.path.join(out, f'{f:05d}.png')
