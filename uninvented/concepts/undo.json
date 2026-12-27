@@ -1,0 +1,27 @@
+{
+  "slug": "undo", "number": 1, "name": "UNDO",
+  "tagline": "A button for the last five seconds.",
+  "seconds": 13.0, "accent": "#1F3BFF",
+  "lines": [
+    {"at": 0.25, "to": 1.75, "text": "Not the\ngood mug."},
+    {"at": 1.95, "to": 3.5,  "text": "There is a\nbutton for this."},
+    {"at": 5.0,  "to": 6.7,  "text": "Takes back the\nlast 5 seconds.", "vo": "It takes back the last five seconds.", "vo_at": 4.7},
+    {"at": 6.8,  "to": 8.5,  "text": "Mugs. Texts.\nHaircuts.", "vo": "Mugs. Texts. Haircuts."},
+    {"at": 8.75, "to": 11.6, "title": true, "text": "UNDO", "sub": "Uninvented No. 001", "vo": "Undo. Not invented. Yet.", "vo_at": 8.95}
+  ],
+  "events": [
+    {"at": 0.05, "sound": "whoosh", "gain": 0.5}, {"at": 0.75, "sound": "smash", "gain": 1.3},
+    {"at": 3.55, "sound": "click", "gain": 0.9}, {"at": 3.75, "sound": "smash_reversed", "gain": 0.75},
+    {"at": 5.55, "sound": "clink", "gain": 0.5}, {"at": 11.65, "sound": "click", "gain": 0.9},
+    {"at": 11.9, "sound": "whoosh_reversed", "gain": 0.45}
+  ],
+  "music": {"bpm": 120, "key": 57, "start": 5.5, "end": 11.6, "gain": 0.5},
+  "ambience": [],
+  "captions": {
+    "tiktok": "What would you undo first? 👇 UNDO, Uninvented No. 001. It doesn't exist. Yet.",
+    "instagram": "UNDO. A button for the last five seconds.\n\nMugs, texts, haircuts. One press each.\n\nUninvented No. 001. A product that doesn't exist, yet. What would you press it for?",
+    "youtube_title": "A button that undoes the last 5 seconds",
+    "youtube": "UNDO takes back the last five seconds. Uninvented No. 001: a fictional product, animated in 3D."
+  },
+  "hashtags": ["uninvented", "productdesign", "blender3d", "3danimation", "satisfying"]
+}
