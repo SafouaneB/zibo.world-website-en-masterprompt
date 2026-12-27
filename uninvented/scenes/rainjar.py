@@ -151,7 +151,7 @@ def frame(t):
         k = .015 + .055 * u
         o.location = (x, y, WATER + .002)
         o.scale = (k, k, k * (1 - u))
-    cap = smooth(SNOW + .8, SNOW + 2.6, t) * (1 - smooth(CALM, CALM + 1.4, t))
+    cap = smooth(SNOW + .4, SNOW + 1.7, t) * (1 - smooth(CALM, CALM + 1.4, t))
     st['snowcap'].hide_render = cap < .02
     st['snowcap'].location.z = -.05 * (1 - cap)
     f = max((math.exp(-(t - x) * 11) if t >= x else 0) for x in FLASHES)
@@ -165,12 +165,13 @@ def frame(t):
     st['cloud'].scale = (1 + .05 * storm,) * 3
     turn = smooth(STORM - .55, STORM, t) + smooth(SNOW - .55, SNOW, t) + smooth(CALM - .55, CALM, t)
     st['lid'].rotation_euler[2] = math.radians(-120 * turn)
-    # camera: slow orbit; leans to the lid on each turn, moves in for the storm and snow, returns for the loop
+    # camera: slow orbit; leans to the lid on each turn, moves in on the snow, pulls back for the title.
+    # The jar stays below the top third whenever there is type on screen.
     lid = max(smooth(c - 1.0, c - .45, t) * (1 - smooth(c + .1, c + .8, t)) for c in (STORM, SNOW))
-    inn = smooth(SNOW + .7, SNOW + 2., t) * (1 - smooth(CALM - 1.2, CALM + .8, t))
+    inn = smooth(SNOW + .3, SNOW + 1.3, t) * (1 - smooth(SNOW + 1.7, SNOW + 2.6, t))
     a = .20 * math.sin(cy)
-    d = 6.7 - 1.3 * lid - 2.5 * inn
-    aim((d * math.sin(a), -d * math.cos(a), 1.9 + 1.2 * lid - .15 * inn), (0, 0, 1.22 + .45 * lid - .42 * inn), 70)
+    d = 8.0 - 1.2 * lid - 3.0 * inn
+    aim((d * math.sin(a), -d * math.cos(a), 1.9 + 1.2 * lid - .15 * inn), (0, 0, 1.57 + .33 * lid - .57 * inn), 70)
 
 
 if __name__ == '__main__':

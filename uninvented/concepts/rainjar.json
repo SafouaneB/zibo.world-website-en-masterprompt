@@ -5,9 +5,9 @@
   "lines": [
     {"at": 0.0, "to": 2.6,  "text": "This jar has\nweather in it.", "vo": "This jar has weather in it."},
     {"at": 2.75, "to": 4.1, "text": "Turn the lid."},
-    {"at": 4.3, "to": 6.3,  "text": "Bad day? Match it.", "vo": "Bad day? Match it."},
-    {"at": 6.5, "to": 8.8,  "text": "Turn it again."},
-    {"at": 9.0, "to": 12.4, "title": true, "text": "RAIN JAR", "sub": "Uninvented No. 002", "vo": "Rain Jar. Not invented. Yet."}
+    {"at": 4.3, "to": 6.3,  "text": "Bad day?\nMatch it.", "vo": "Bad day? Match it."},
+    {"at": 6.5, "to": 7.7,  "text": "Turn it again."},
+    {"at": 9.5, "to": 12.7, "title": true, "text": "RAIN JAR", "sub": "Uninvented No. 002", "vo": "Rain Jar. Not invented. Yet."}
   ],
   "events": [
     {"at": 3.05, "sound": "ratchet", "gain": 0.8}, {"at": 4.35, "sound": "thunder", "gain": 0.55},

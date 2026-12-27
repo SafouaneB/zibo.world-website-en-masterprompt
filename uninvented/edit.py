@@ -83,7 +83,7 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     mp4, tmp = out / f'{slug}.mp4', out / f'.{slug}.part.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(wav),
                           '-vf', 'noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '24M',
-                          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
+                          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'acompressor=threshold=-24dB:ratio=3:attack=4:release=150:makeup=4,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=-1.5dB:level=false', '-ar', '48000',
                           '-c:a', 'aac', '-b:a', '192k', '-t', str(concept['seconds']), '-movflags', '+faststart', str(tmp)], stdin=subprocess.PIPE)
     try:
         for i in range(n):
