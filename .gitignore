@@ -1,0 +1,11 @@
+node_modules
+dist
+.ssr
+preview
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__
+.DS_Store
