@@ -8,7 +8,7 @@ There is a button for this.
 
 3
 00:00:05,000 --> 00:00:06,700
-Undo. It takes back the last five seconds.
+It takes back the last five seconds.
 
 4
 00:00:06,800 --> 00:00:08,500
@@ -16,4 +16,4 @@ Mugs. Texts. Haircuts.
 
 5
 00:00:08,750 --> 00:00:11,600
-Not invented. Yet.
+Undo. Not invented. Yet.

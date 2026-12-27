@@ -77,6 +77,8 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     if missing:
         raise RuntimeError(f'{len(missing)} of {n} frames are not rendered yet')
     used, vo = voice.speak(concept['lines'], engine)
+    if vo and vo[-1][0] + len(vo[-1][1]) / sound.SR > concept['seconds']:
+        raise RuntimeError('The voice runs past the end of the film; shorten a "vo" line')
     wav = frames / 'mix.wav'
     sound.save(wav, sound.mix(concept, vo))
     slug = f"{concept['number']:03d}-{concept['slug']}"

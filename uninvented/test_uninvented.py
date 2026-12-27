@@ -9,7 +9,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 import numpy as np
-from . import dashboard, edit, sound, store
+from . import dashboard, edit, sound, store, voice
 from .budget import BudgetError, require_free
 
 
@@ -53,6 +53,12 @@ class Studio(unittest.TestCase):
         m = sound.mix(c, [(1.0, np.ones(sound.SR) * .5), (12.9, np.ones(sound.SR) * .5)])
         self.assertEqual(m.shape, (13 * sound.SR, 2))
         self.assertLess(np.abs(m).max(), 1)
+
+    def test_voice_lines_never_overlap(self):
+        t = np.sin(np.arange(sound.SR * 2) * .05)
+        a, b = voice.place([{'at': 1.0}, {'at': 2.0}], [t, t])
+        self.assertEqual(a[0], 1.0)
+        self.assertGreater(b[0], a[0] + len(a[1]) / sound.SR)
 
     def test_schedule_and_calendar(self):
         store.set_post(self.db, 'undo', 'tiktok', due='2027-01-05T18:00')

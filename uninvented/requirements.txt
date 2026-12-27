@@ -2,4 +2,5 @@
 bpy==5.3.1
 numpy>=2
 pillow>=12
-# Optional natural voice, see README: kokoro-onnx==0.7.0
+# Optional natural voice, see README:
+# kokoro-onnx==0.7.0

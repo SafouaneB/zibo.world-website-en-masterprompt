@@ -43,14 +43,14 @@ The films show fictional products. The captions say so; keep that in, and switch
 
 ## Voice
 
-Films run on captions and sound until a voice is installed. For a natural local voice:
+The finished films use a natural voice (Kokoro, Apache-2.0) that runs on your computer. To re-edit them with it:
 
 1. `pip install kokoro-onnx==0.7.0`
 2. Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` (free, about 350 MB together) from the
-   [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into `uninvented/data/models/`
+   [Hugging Face](https://huggingface.co/fastrtc/kokoro-onnx/tree/main) into `uninvented/data/models/`
 3. `python -m uninvented package undo`
 
-`--voice flite` works without a download but sounds robotic.
+Without the model, films run on captions and sound; `--voice none` does that on purpose. `--voice flite` works without a download but sounds robotic.
 
 ## Budget guard
 

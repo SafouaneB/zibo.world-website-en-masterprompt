@@ -23,6 +23,18 @@ def resample(x, sr):
     return np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
 
 
+def place(lines, clips):
+    """Trim silence and start each clip on its cue, or just after the previous one if that is still speaking."""
+    out, end = [], 0
+    for l, x in zip(lines, clips):
+        loud = np.flatnonzero(np.abs(x) > .01 * np.abs(x).max())
+        x = x[max(0, loud[0] - SR // 50):loud[-1] + SR // 10]
+        at = max(l.get('vo_at', l['at']), end)
+        end = at + len(x) / SR + .1
+        out.append((at, x / np.abs(x).max() * .8))
+    return out
+
+
 def speak(lines, engine='auto', voice='bm_george'):
     """Return (engine used, [(start, samples)])."""
     if engine == 'auto':
@@ -49,4 +61,4 @@ def speak(lines, engine='auto', voice='bm_george'):
                     out.append((l['at'], np.frombuffer(f.readframes(f.getnframes()), '<i2') / 32768))
     else:
         raise ValueError(f'unknown voice engine {engine}')
-    return engine, [(a, x / (np.abs(x).max() + 1e-9) * .8) for a, x in out]
+    return engine, place(lines, [x for _, x in out])
