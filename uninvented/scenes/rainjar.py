@@ -7,7 +7,7 @@ SECONDS = 16.5
 # cuts in film time; mirrored in concepts/rainjar.json
 STRIKE, HERO, DIAL, STORM, GLASS, DIAL2, SNOW, END = 0., 1.6, 4.0, 6.5, 8.8, 10.8, 12.0, 14.0
 TURN1, TURN2 = 5.05, 11.05
-BOLTS = ((0., 0), (.85, 1), (6.75, 1), (7.6, 0), (8.35, 2), (9.35, 2), (10.25, 1))      # time, shape
+BOLTS = ((0., 0), (.62, 1), (1.12, 0), (6.75, 1), (7.6, 0), (8.35, 2), (9.35, 2), (10.25, 1))      # time, shape
 FLICKER = (1., .45, .85, .30, .12, .05)
 R, WALL, TOP, FLOOR = .62, .045, 1.80, .20           # outer radius, glass, rim and inner floor heights
 RI = R - WALL
@@ -256,9 +256,9 @@ def bolt(seed):
                 e = pts[i] + Vector((r.uniform(-.24, .24), r.uniform(-.16, .16), -r.uniform(.12, .34)))
                 if math.hypot(e.x, e.y) < RI - .06:
                     strike(pts[i], e, rad * .42, depth - 1)
-    end = {0: (.12, -.14), 1: (-.20, -.02), 2: (.24, .02)}[seed]
+    end = {0: (.12, -.14), 1: (-.27, -.32), 2: (.30, -.24)}[seed]
     ez = max(WATER, float(heights(np.array([end[0]]), np.array([end[1]]))[0]))
-    strike(Vector((end[0] * .3 + .03, .02, 1.36)), Vector((*end, ez)), .0052, 2)
+    strike(Vector((end[0] * .3 + .03, .02, 1.36)), Vector((*end, ez)), .0027, 2)
     bm = bmesh.new()
     for pts, rad in segs:
         rings = []
@@ -316,7 +316,7 @@ def fall(t):
     z = 1.40 - u * (1.40 - g)
     L = .030 + .034 * storm
     ok = (np.arange(900) < n) & (z - L > g)
-    st['rain'].set(np.stack([x, y, z], -1)[ok], np.stack([np.full(900, .0019), np.full(900, .0019), L * sp], -1)[ok])
+    st['rain'].set(np.stack([x, y, z], -1)[ok], np.stack([np.full(900, .0014), np.full(900, .0014), L * sp], -1)[ok])
     x, y, ph, s, a = st['f']
     g = np.maximum(WATER, st['fg'])
     u = (ph + (t - TURN2) * .21) % 1
@@ -344,7 +344,7 @@ def lightning(t):
     for i, o in enumerate(st['blight']):
         o.location = pts[i] + Vector((0, -.03, 0)) if i < 3 else (pts[0].x, pts[0].y, 1.47)
         o.data.energy = f * (6.0 if i < 3 else 16.)
-    st['boltmat'].node_tree.nodes['power'].outputs[0].default_value = 90 * f + 4
+    st['boltmat'].node_tree.nodes['power'].outputs[0].default_value = 190 * f + 4
     return f
 
 
