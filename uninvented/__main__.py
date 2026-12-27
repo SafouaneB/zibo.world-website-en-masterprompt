@@ -24,7 +24,7 @@ def render(slug, scale=None):
 def package(slug, voice):
     from . import edit
     db, c = store.connect(), store.concept(slug)
-    for t in ('pillow', 'archivo', 'synth', 'ffmpeg'):
+    for t in ('pillow', 'hanken' if c.get('look') == 'film' else 'archivo', 'synth', 'cc0', 'ffmpeg'):
         require_free(t, db, f'edit {slug}')
     if voice != 'auto':
         require_free(voice, db, f'voice {slug}')

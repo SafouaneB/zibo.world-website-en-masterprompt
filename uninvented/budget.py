@@ -2,9 +2,12 @@
 FREE = {
     'blender': ('Blender (bpy)', 'GPL, runs locally'),
     'ffmpeg': ('FFmpeg', 'GPL/LGPL, runs locally'),
-    'synth': ('Built-in sound synthesis', 'own code, no samples'),
+    'synth': ('Built-in sound synthesis', 'own code'),
     'pillow': ('Pillow type and compositing', 'open source, runs locally'),
     'archivo': ('Archivo typeface', 'SIL Open Font License'),
+    'hanken': ('Hanken Grotesk typeface', 'SIL Open Font License'),
+    'cc0': ('Sound recordings, room light and hand model', 'CC0, sources in assets/CREDITS.md'),
+    'liquid': ('Water simulation', 'own code, compiled with gcc'),
     'sqlite': ('SQLite', 'public domain, local file'),
     'kokoro': ('Kokoro voice', 'Apache-2.0, runs locally'),
     'flite': ('Flite voice', 'open source, inside FFmpeg'),

@@ -1,12 +1,13 @@
 # UNINVENTED
 
 Short vertical films about products that don't exist, made for €0.
-Blender models, animates and renders them; the sound is synthesised; FFmpeg finishes them; a local dashboard tracks what to post.
+They look like product commercials: ray-traced glass, brushed metal, simulated water, and real recordings of thunder, rain and breaking glass.
+Blender renders them, FFmpeg finishes them, and a local dashboard tracks what to post.
 It is separate from the ZIBO.World site in this repository and shares nothing with it.
 
 ## Set up
 
-Needs Python 3.13 and FFmpeg. No accounts, keys or GPU. Run everything from the repository root:
+Needs Python 3.13, FFmpeg and gcc (for the water in UNDO). No accounts, keys or GPU. Run everything from the repository root:
 
 ```
 python3.13 -m venv .venv && . .venv/bin/activate
@@ -22,7 +23,7 @@ python -m uninvented make undo    # render, edit, check. Stop any time; run it a
 python -m uninvented package undo # only redo type, sound and export (about a minute)
 ```
 
-A 13-second film took roughly 15 to 30 minutes to render on 4 processor cores.
+Expect about 1 to 3 hours per film on 4 processor cores.
 `uninvented/out/<slug>/` then holds the video (1080x1920), cover, subtitles, and a caption for each platform.
 
 Frames are rendered at 60% size and enlarged; the type is drawn at full size. `make undo --scale 100` renders at full size and takes about three times as long. Delete `uninvented/data/frames/undo` first when you change the size or the scene.
@@ -32,14 +33,20 @@ Frames are rendered at 60% size and enlarged; the type is drawn at full size. `m
 Uploading is manual, because that is the dependable free route: open the dashboard, download the video, copy the caption, open the upload page, then save the link and later the views.
 "Calendar reminders" gives you an `.ics` file that reminds you at each planned time.
 
-The films show fictional products. The captions say so; keep that in, and switch on the platform's label for AI or altered content if its rules ask for it.
+The films show fictional products and look real. "Fictional concept. Not a real product." stays on screen throughout and the captions repeat it; keep both, and switch on the platform's label for AI or altered content if its rules ask for it.
 
 ## Add a product
 
 1. Copy a file in `concepts/` and change the text, timing, sounds and captions.
-2. Add `scenes/<slug>.py` with `SECONDS`, `build()` and `frame(t)`. `scenes/studio.py` has the backdrop, lights, camera and shape helpers.
+2. Add `scenes/<slug>.py` with `SECONDS`, `build()` and `frame(t)`. `scenes/film.py` has the photographic studio: lighting, lenses, glass, metal, stone, particles and the gloved hand. `scenes/liquid.py` simulates water.
+   In the concept, `"look": "film"` gives the lens bloom, grain and quiet type, and needs a `"disclosure"` line.
 3. Try single frames: `python uninvented/scenes/<slug>.py /tmp/test --only 0,60,200`
 4. `python -m uninvented make <slug>`
+
+## Limits
+
+Without a graphics card, frames are rendered at 648x1152 and enlarged. The hand wears a glove because the free model has no fingernails or skin detail. Everything is CGI; there is no filmed footage in it.
+Third-party assets are all CC0 and listed in `assets/CREDITS.md`.
 
 ## Voice
 

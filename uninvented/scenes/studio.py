@@ -1,5 +1,4 @@
-"""Shared Blender studio: seamless coloured backdrop, soft lights, lathe/shape helpers, frame renderer.
-Everything is modelled in code, so the films contain no third-party assets."""
+"""Shared Blender basics: lens, lights, lathe and shape helpers, frame renderer."""
 import math, os, sys, time
 import bpy, bmesh
 from mathutils import Matrix, Vector
