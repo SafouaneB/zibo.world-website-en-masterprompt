@@ -64,12 +64,11 @@ class Studio(unittest.TestCase):
         k = [{'at': i * 5, 'kind': 'macro', 'place': 'studio'} for i in range(3)]
         self.assertEqual(brand.gaps(brand.plan({**good, 'reveal': 6, 'seconds': 30, 'shots': k, 'disclosure': ''})), [
             'impossible function within 2 s', 'human interaction', 'macro and everyday shots', 'no three alike in a row', 'studio at most half the film', 'fictional disclosure', '12 to 20 seconds'])
-        for c in store.concepts():   # only the first two films may fall short
-            self.assertTrue(not brand.gaps(brand.plan(c)) or c.get('predates_standard') and c['number'] <= 2, c['slug'])
+        for c in store.concepts():
+            self.assertEqual(brand.gaps(brand.plan(c)), [], c['slug'])
 
     def test_new_film_below_standard_is_not_rendered(self):
-        bad = {**store.concept('undo')}
-        del bad['predates_standard']
+        bad = {**store.concept('undo'), 'reveal': 6}
         with mock.patch.object(store, 'concept', return_value=bad), mock.patch.object(cli.subprocess, 'run') as run:
             with self.assertRaisesRegex(RuntimeError, 'BRAND.md'):
                 cli.render('undo')

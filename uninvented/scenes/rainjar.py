@@ -1,7 +1,8 @@
-"""No. 002 RAIN JAR, premium cut: glass, brushed metal, volumetric cloud, simulated water, condensation, snow, a gloved hand."""
+"""No. 002 RAIN JAR: a jar of weather on a window seat at night, between a lamp, a few books and the city lights."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from film import *
+from people import *
+from rooms import *
 
 SECONDS = 16.5
 # cuts in film time; mirrored in concepts/rainjar.json
@@ -14,6 +15,7 @@ RI = R - WALL
 WATER = .42
 st, rng = {}, np.random.default_rng(5)
 N = round(SECONDS * FPS)
+ROOM, TURN = float(os.environ.get('ROOM', .85)), float(os.environ.get('TURN', 250))
 
 
 def heights(x, y):
@@ -356,7 +358,7 @@ def product():
     steel, dark, black = brushed('steel', '#c9ccd1', .24), brushed('gunmetal', '#4a4d53', .30), brushed('anodised', '#17181b', .38)
     add('foot', lathe(round_profile([(0, 0), (R + .035, 0), (R + .035, .085), (R + .008, .105), (R + .008, .075), (0, .055)], [0, .008, .012, .004, .003, 0], 5), 192), dark)
     m, n = material('ring')
-    n.out(n('ShaderNodeEmission', Color=(1., .72, .42, 1), Strength=n.value('glow', 1.5)))
+    n.out(n('ShaderNodeEmission', Color=(1., .72, .42, 1), Strength=n.value('glow', .10)))
     st['ring'] = m
     add('ring', lathe([(0, .056), (R + .003, .056), (R + .003, .064), (0, .064)], 192), m)
     # fixed collar with engraved settings, and the dial that stands on it
@@ -405,18 +407,6 @@ def product():
             o = bpy.context.object
             o.scale, o.rotation_euler = (.022, .0028, .001), (0, 0, a)
             o.data.materials.append(ink)
-    # stone table
-    m, n = material('stone')
-    p = n('ShaderNodeTexCoord', 'Object')
-    big, fine = n('ShaderNodeTexNoise', Vector=p, Scale=.9, Detail=9., Roughness=.62), n('ShaderNodeTexNoise', Vector=p, Scale=22., Detail=8., Roughness=.7)
-    vein = n.math('ABSOLUTE', n.math('SUBTRACT', n('ShaderNodeTexNoise', Vector=p, Scale=.55, Detail=7., Distortion=1.2), .5))
-    col = n.mix(big, (.010, .011, .013, 1), (.040, .041, .044, 1))
-    col = n.mix(n.ramp(vein, .012, .0, 0., .45), col, (.22, .21, .20, 1))
-    n.out(n('ShaderNodeBsdfPrincipled', Base_Color=col, Roughness=n.ramp(n.math('ADD', big, n.math('MULTIPLY', fine, .3)), .4, .85, .16, .42), Normal=n('ShaderNodeBump', Strength=.12, Distance=.01, Height=fine)))
-    bpy.ops.mesh.primitive_plane_add(size=1)
-    t = bpy.context.object
-    t.scale, t.location = (22, 9, 1), (0, 1.5, 0)
-    t.data.materials.append(m)
 
 
 def condensation():
@@ -509,72 +499,26 @@ def smooth_np(a, b, x):
     return u * u * (3 - 2 * u)
 
 
-# --- the gloved hand ---------------------------------------------------------------------------------------------------
-FINGERS = {     # knuckle, two joints, tip (hand space: fingers point down, palm faces +y); found on the mesh
-    'thumb': [(.19, .06, .25), (.40, .14, .15), (.56, .20, -.14), (.72, .26, -.46)],
-    'index': [(.19, -.06, -.54), (.27, -.09, -.81), (.33, -.0, -1.07), (.35, .10, -1.24)],
-    'middle': [(-.08, -.07, -.57), (-.06, -.10, -.89), (-.03, .02, -1.15), (.01, .13, -1.39)],
-    'ring': [(-.32, -.05, -.54), (-.35, -.07, -.81), (-.32, .04, -1.07), (-.29, .13, -1.27)],
-    'little': [(-.50, -.02, -.46), (-.60, -.02, -.64), (-.64, .05, -.83), (-.66, .10, -1.0)]}
+# --- the room -----------------------------------------------------------------------------------------------------------
+def room():
+    """A window seat at night: the city is the panorama behind."""
+    tabletop(wood('walnut', *WALNUT, rough=.34), -8, 8, -3.6, 3.4)
+    st['shade'], st['bulb'] = lamp((2.05, 2.0, 0), 210, 1.15)
+    book(bookcloth('green', (.030, .070, .055, 1)), 2.1, 1.5, .34, (-2.15, 1.75, 0), 12)
+    book(bookcloth('rust', (.27, .075, .032, 1)), 1.9, 1.35, .26, (-2.20, 1.70, .34), -6)
+    mug(ceramic('cream', (.60, .54, .45, 1), .6), (-1.32, .95, 0), .36, .74, 215)
+    city(95, -30, 19)
+
+
+GRIP = {'thumb': (18, 26, 16), 'index': (34, 40, 24), 'middle': (36, 42, 26), 'ring': (46, 50, 30), 'little': (52, 52, 32)}
 
 
 def hand():
-    d = np.load(os.path.join(ASSETS, 'hand.npz'))
-    me = bpy.data.meshes.new('hand')
-    me.from_pydata(d['v'].tolist(), [], [tuple(int(i) for i in q if i >= 0) for q in d['q']])
-    m, n = material('glove')
-    p = n('ShaderNodeTexCoord', 'Object')
-    grain = n('ShaderNodeTexVoronoi', _set={'feature': 'DISTANCE_TO_EDGE'}, Vector=p, Scale=62.)
-    crease = n('ShaderNodeTexNoise', Vector=p, Scale=9., Detail=7., Roughness=.6)
-    ht = n.math('ADD', n.ramp(grain, 0., .12), n.math('MULTIPLY', crease, 1.2))
-    n.out(n('ShaderNodeBsdfPrincipled', Base_Color=(.012, .012, .013, 1), Roughness=n.ramp(crease, .3, .7, .36, .52), Normal=n('ShaderNodeBump', Strength=.35, Distance=.006, Height=ht), Specular_IOR_Level=.32))
-    o = add('hand', me, m)
-    ad = bpy.data.armatures.new('rig')
-    rig = bpy.data.objects.new('rig', ad)
-    bpy.context.collection.objects.link(rig)
-    bpy.context.view_layer.objects.active = rig
-    bpy.ops.object.mode_set(mode='EDIT')
-    root = ad.edit_bones.new('root')
-    root.head, root.tail = (0, 0, 2.0), (0, 0, .1)
-    for name, pts in FINGERS.items():
-        prev = root
-        for i in range(3):
-            b = ad.edit_bones.new(f'{name}{i}')
-            b.head, b.tail = pts[i], pts[i + 1]
-            b.parent, b.use_connect = prev, i > 0
-            prev = b
-    bpy.ops.object.mode_set(mode='OBJECT')
-    bpy.ops.object.select_all(action='DESELECT')
-    o.select_set(True)
-    rig.select_set(True)
-    bpy.context.view_layer.objects.active = rig
-    bpy.ops.object.parent_set(type='ARMATURE_AUTO')
-    bpy.ops.object.select_all(action='DESELECT')
-    sd = o.modifiers.new('s', 'SUBSURF')
-    sd.levels = sd.render_levels = 1
-    # sleeve
-    cuff = add('cuff', lathe(round_profile([(0, .92), (.36, .92), (.40, .90), (.44, 1.2), (.47, 3.4), (0, 3.4)], [0, .02, .02, .1, .1, 0]), 64), mat('wool', '#0b0d12', .95))
-    cuff.scale = (1, .86, 1)
-    cuff.parent = rig
+    a = st['arm'] = Arm('warm', {'knit': True, 'color': (.115, .135, .17, 1)})
     face = TOP + .10
-    grip = bpy.data.objects.new('grip_axis', None)
-    bpy.context.collection.objects.link(grip)
-    rig.parent = grip
-    st['rig'], st['grip'], st['handparts'] = rig, grip, [o, cuff]
-    # Palm down over the dial, arm coming from the right, thumb nearest the camera; each fingertip is pulled to its spot on the knurling.
-    lift = math.radians(16)
-    zx = Vector((math.cos(lift), 0, math.sin(lift)))
-    yx = Vector((math.sin(lift), 0, -math.cos(lift)))
-    place = Matrix((yx.cross(zx), yx, zx)).transposed().to_4x4()
-    place.translation = (.56, .02, face + .70)
-    rig.matrix_local = place
-    for name, deg, z in (('thumb', -58, .13), ('index', 206, .13), ('middle', 172, .12), ('ring', 140, .12), ('little', 108, .13)):
-        e = bpy.data.objects.new('t_' + name, None)
-        bpy.context.collection.objects.link(e)
-        a = math.radians(deg)
-        e.location, e.parent = (.455 * math.cos(a), .455 * math.sin(a), face + z), grip
-        c = rig.pose.bones[name + '2'].constraints.new('IK')
-        c.target, c.chain_count, c.iterations = e, 3, 200
+    spots = {f: (.405 * math.cos(math.radians(d)), .405 * math.sin(math.radians(d)), face + z) for f, d, z in (('thumb', -86, .12), ('index', 213, .13), ('middle', 181, .115), ('ring', 149, .105))}
+    st['hold'] = a.grasp((-.804, .201, -.559), (-.57, .07, -.82), spots, GRIP)
+    print('fingertips within', round(a.miss, 3))
 
 
 def angle(t):
@@ -585,22 +529,28 @@ def angle(t):
 
 
 def build(spp, scale):
-    photo_studio(spp, scale, 'warehouse.exr', .14, 150)
+    photo_studio(spp, scale, 'kitchen_2e5a5d3a.exr', ROOM, TURN, .12, 2.4)
     product()
     landscape()
     simulate()
     sky()
     condensation()
+    room()
     hand()
-    softbox('left', (-3.4, .6, 2.2), (0, 0, .9), .7, 3.6, 95, (.80, .90, 1))
-    softbox('right', (3.0, 1.6, 2.0), (0, 0, .9), .5, 3.2, 80, (1, .86, .70))
-    softbox('top', (.4, .5, 4.6), (0, 0, 1.4), 1.8, 1.2, 60, (.92, .96, 1))
-    softbox('back', (-.7, 3.4, 1.5), (0, 0, .9), 1.2, 1.6, 60, (.62, .78, 1)).visible_transmission = False
-    key = softbox('key', (-2.4, -2.6, 3.4), (0, 0, .7), .7, .7, 150, (.95, .97, 1))      # lights the landscape; kept out of reflections
+    softbox('left', (-3.4, .6, 2.2), (0, 0, .9), .7, 3.6, 40, (.70, .84, 1))
+    softbox('top', (.4, .5, 4.6), (0, 0, 1.4), 1.8, 1.2, 26, (.92, .96, 1))
+    key = softbox('key', (-2.4, -2.6, 3.4), (0, 0, .7), 1., 1., 190, (.95, .97, 1))      # lights the landscape; kept out of reflections
     key.visible_transmission = key.visible_glossy = False
-    low = softbox('low', (2.6, -2.0, 1.2), (0, 0, .7), .6, .6, 40, (1, .84, .66))
-    low.visible_transmission = low.visible_glossy = False
-    st['lamps'] = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'AREA']
+    st['lamps'] = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and (o.data.type == 'AREA' or o.name.startswith('bulb'))]
+    st['flash'] = []                      # what the lightning throws into the room
+    for loc in ((0, -.75, 1.25), (-.8, .3, 1.3), (.8, .3, 1.3)):
+        l = bpy.data.lights.new('flash', 'POINT')
+        l.color, l.shadow_soft_size = (.62, .76, 1), .12
+        o = bpy.data.objects.new('flash', l)
+        bpy.context.collection.objects.link(o)
+        o.location = loc
+        o.visible_camera = o.visible_glossy = o.visible_transmission = False
+        st['flash'].append(o)
 
 
 def frame(t):
@@ -614,41 +564,44 @@ def frame(t):
     st['cloudtree'].nodes['time'].outputs[0].default_value = t * (.10 + .0) + .12 * smooth(TURN1, STORM + 2, t)
     c['density'].outputs[0].default_value = 26 + 40 * storm
     c['dark'].outputs[0].default_value = storm
-    dim = 1. if DIAL <= t < STORM or DIAL2 <= t < SNOW else 1 - .72 * storm       # the room falls away so the lightning carries the shot
+    dim = 1. if DIAL <= t < STORM or DIAL2 <= t < SNOW else 1 - .72 * storm       # the lamp sinks with the storm so the lightning carries the shot
     for o, power in st['lamps']:
-        o.data.energy = power * dim
-    bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .14 * (.35 + .65 * dim)
+        o.data.energy = power * (dim if o.name.startswith('bulb') else .4 + .6 * dim)
+    st['shade'].node_tree.nodes['glow'].outputs[0].default_value = .95 * dim
+    for o in st['flash']:
+        o.data.energy = 300 * f
+    bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = ROOM * dim
     for m in st['snow']:
         m.node_tree.nodes['snow'].outputs[0].default_value = -.02 + 1.07 * cover
     a = angle(t)
     st['dial'].rotation_euler[2] = math.radians(a)
     hands = DIAL <= t < STORM or DIAL2 <= t < SNOW
-    for o in st['handparts']:
-        o.hide_render = not hands
+    st['arm'].show(hands)
     if hands:
         start = -50 if t < STORM else 0
         come = 1 - smooth(DIAL - .2, DIAL + .75, t) if t < STORM else 0
         go = smooth(TURN1 + .95, STORM + .2, t) if t < STORM else 0
-        st['grip'].rotation_euler[2] = math.radians(a - start - 22)
-        st['grip'].location = (.55 * come + .5 * go, .25 * come + .3 * go, .75 * come + .75 * go)
+        m = Matrix.Translation((.55 * come + .5 * go, .25 * come + .3 * go, .75 * come + .75 * go)) @ Matrix.Rotation(math.radians(a - start - 22), 4, 'Z') @ st['hold']
+        for o in st['arm'].parts:
+            o.matrix_world = m
     e = lambda x, y, p, q, s, z: mix(mix(x, y, smooth(p, q, t)), z, 0) if s else mix(x, y, (t - p) / (q - p))
     lin_ = lambda x, y, p, q: mix(x, y, (t - p) / (q - p))
     if t < HERO:        # inside the storm: long lens through the glass at water level
-        shoot(lin_((-.55, -2.5, .72), (-.42, -2.15, .70), STRIKE, HERO), lin_((.0, 0, .80), (.0, 0, .80), STRIKE, HERO), 75, 6.3, (.02, -.25, .7))
+        shoot(lin_((.60, -2.5, .80), (.44, -2.15, .76), STRIKE, HERO), lin_((.0, 0, .80), (.0, 0, .80), STRIKE, HERO), 75, 6.3, (.02, -.25, .7))
     elif t < DIAL:      # the object on its table
-        shoot(lin_((2.7, -6.9, 2.15), (.9, -5.7, 1.5), HERO, DIAL), (0, 0, 1.2), 62, 5, (.1, -.5, 1.1))
+        shoot(lin_((-1.7, -8.6, 2.35), (-1.15, -7.6, 2.05), HERO, DIAL), lin_((.22, 0, 1.42), (.16, 0, 1.36), HERO, DIAL), 50, 4, (0, -.5, 1.1))
     elif t < STORM:     # hand on the dial
         shoot(lin_((-1.25, -2.9, 3.25), (-.85, -2.75, 3.15), DIAL, STORM), (.0, -.10, 1.98), 60, 4, (-.05, -.42, 2.02))
     elif t < GLASS:     # low and close as it breaks
-        shoot(lin_((-1.9, -4.3, .62), (-1.35, -3.75, .72), STORM, GLASS), (0, 0, 1.06), 62, 5.6, (-.1, -.3, .9))
+        shoot(lin_((1.55, -7.4, 1.25), (1.15, -6.3, 1.2), STORM, GLASS), lin_((-.10, 0, 1.36), (-.04, 0, 1.24), STORM, GLASS), 50, 4, (0, -.4, .9))
     elif t < DIAL2:     # beads on cold glass, storm out of focus behind
         shoot(lin_((-.55, -1.75, 1.10), (-.25, -1.68, 1.02), GLASS, DIAL2), lin_((-.06, -R, 1.10), (.02, -R, 1.0), GLASS, DIAL2), 85, 4, (-.03, -R - .004, 1.05))
     elif t < SNOW:      # from above: storm to snow
-        shoot(lin_((.9, -2.3, 3.75), (.6, -2.15, 3.6), DIAL2, SNOW), (.02, -.12, 1.95), 60, 4, (0, -.35, 2.1))
+        shoot(lin_((-1.5, -5.9, 2.75), (-1.3, -5.5, 2.6), DIAL2, SNOW), (.22, 0, 1.55), 54, 4, (0, -.45, 1.8))
     elif t < END:       # first snow on the peaks
         shoot(lin_((.75, -2.75, 1.05), (.35, -2.35, .92), SNOW, END), lin_((-.02, 0, .86), (-.04, 0, .74), SNOW, END), 78, 6.3, (-.06, -.2, .7))
     else:               # portrait
-        shoot(lin_((-1.3, -7.0, 1.75), (-.3, -6.2, 1.5), END, SECONDS), (0, 0, 1.42), 60, 5, (0, -.5, 1.1))
+        shoot(lin_((-.9, -7.6, 1.9), (-.55, -8.3, 2.05), END, SECONDS), lin_((.14, 0, 1.42), (.20, 0, 1.52), END, SECONDS), 50, 4, (0, -.5, 1.1))
 
 
 if __name__ == '__main__':

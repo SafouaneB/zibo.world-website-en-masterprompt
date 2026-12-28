@@ -154,7 +154,7 @@ def package(concept, frames, out, engine='auto', cover_at=None):
         (out / f'{slug}-{k}.txt').write_text(head + caption(concept, k) + '\n')
     rep = check(mp4, concept)
     rep['brand'] = {**brand.plan(concept), brand.NATIVE: is_native}
-    rep['ok'] = rep['ok'] and (not brand.gaps(rep['brand']) or bool(concept.get('predates_standard')))
+    rep['ok'] = rep['ok'] and not brand.gaps(rep['brand'])
     return {**rep, 'voice': used, 'file': str(mp4)}
 
 

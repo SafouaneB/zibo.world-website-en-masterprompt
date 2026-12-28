@@ -5,7 +5,10 @@ FINGER = {'thumb': 1, 'index': 2, 'middle': 3, 'ring': 4, 'little': 5}
 
 
 def rot(axis, deg):
-    return np.array(Matrix.Rotation(math.radians(deg), 3, Vector(axis)), 'f8')
+    x, y, z = unit(axis)                 # in full precision: grasp() differentiates through this
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    K = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    return np.eye(3) + s * K + (1 - c) * K @ K
 
 
 def unit(v):
@@ -83,7 +86,7 @@ class Arm:
         v = -self.palm if f != 'thumb' else unit(-self.palm * .75 + self.side * np.sign((a - self.h[self.at['finger3-1.R']]) @ self.side) * .65)
         return unit(v - (v @ ax) * ax)
 
-    def pose(self, curls, wrist=(0, 0)):
+    def solve(self, curls, wrist=(0, 0)):
         """Forward kinematics on the original joints. wrist = (bend towards the palm, tilt sideways)."""
         G = [None] * len(self.names)
         local = {}
@@ -106,15 +109,18 @@ class Arm:
                     M[:3, 3] = self.h[i] - local[i] @ self.h[i]
                 G[i] = world(self.parent[i]) @ M if self.parent[i] >= 0 else M
             return G[i]
-        self.M = np.array([world(i) for i in range(len(self.names))])
+        return np.array([world(i) for i in range(len(self.names))])
+
+    def pose(self, curls, wrist=(0, 0)):
+        self.M = self.solve(curls, wrist)
         # lengths are kept by blending rotations about the joints; the subdivision hides the rest
         v = np.einsum('nk,kij,nj->ni', self.w, self.M[:, :3], np.c_[self.rest, np.ones(len(self.rest))])
         self.o.data.vertices.foreach_set('co', v.astype('f4').ravel())
         self.o.data.update()
 
-    def tip(self, f, pad=.0):
+    def tip(self, f, pad=.0, M=None):
         """The fingertip after posing; pad moves it from the bone end towards the soft side."""
-        m = self.M[self.at[f'finger{FINGER[f]}-3.R']]
+        m = (self.M if M is None else M)[self.at[f'finger{FINGER[f]}-3.R']]
         return m[:3, :3] @ (self.tips[f] - self.back(f) * pad) + m[:3, 3]
 
     def place(self, down, palm, tip=None, to=(0, 0, 0), pad=.05):
@@ -128,6 +134,35 @@ class Arm:
         for o in self.parts:
             o.matrix_world = m
 
+    def grasp(self, down, palm, touch, start, pad=.075):
+        """Close the hand on something: find finger curls and a position that bring each fingertip pad to its point.
+        touch = {finger: (x, y, z)}; the other fingers keep the curls in `start`. Returns the curls and the wrist position."""
+        from scipy.optimize import least_squares
+        d = unit(down)
+        p = unit(np.asarray(palm) - (np.asarray(palm) @ d) * d)
+        R = np.stack([d, p, np.cross(p, d)], 1) @ np.stack([self.down, self.palm, self.side], 1).T
+        fs = list(touch)
+        x0 = np.concatenate([[start[f][0], start[f][1], 0.] for f in fs] + [np.zeros(3)])
+        rest = x0.copy()
+
+        def curls(x):
+            return {**start, **{f: (x[3 * i], x[3 * i + 1], x[3 * i + 1] * .62, x[3 * i + 2]) for i, f in enumerate(fs)}}
+
+        def err(x):
+            M = self.solve(curls(x))
+            e = [np.asarray(touch[f]) - (R @ self.tip(f, pad, M) + x[-3:]) for f in fs]
+            return np.concatenate([np.concatenate(e) * 40, (x[:-3] - rest[:-3]) * np.tile([.03, .03, .10], len(fs))])
+        a = np.mean([np.asarray(touch[f]) - R @ self.tip(f, pad, self.solve(curls(x0))) for f in fs], 0)
+        x0[-3:] = a
+        lo = np.concatenate([[-45., -5., -50.] if f == 'thumb' else [-25., 0., -20.] for f in fs] + [[-50] * 3])       # a thumb swings much wider than a finger
+        hi = np.concatenate([[60., 75., 50.] if f == 'thumb' else [85., 95., 20.] for f in fs] + [[50] * 3])
+        s = least_squares(err, np.clip(x0, lo + .01, hi - .01), bounds=(lo, hi), max_nfev=60)
+        self.pose(curls(s.x))
+        m = Matrix(R.tolist()).to_4x4()
+        m.translation = Vector(s.x[-3:])
+        self.miss = float(np.abs(err(s.x)[:3 * len(fs)]).max() / 40)
+        return m
+
     def show(self, on):
         for o in self.parts:
             o.hide_render = not on
@@ -135,6 +170,7 @@ class Arm:
 
 def skin(tone):
     base, flush = {'light': ((.575, .375, .285, 1), (.60, .255, .195, 1)), 'warm': ((.42, .215, .125, 1), (.40, .13, .075, 1)), 'deep': ((.13, .058, .032, 1), (.17, .055, .035, 1))}[tone]
+    life, polish = {'light': (.22, (1.12, .98, 1.08)), 'warm': (.36, (1.34, 1.22, 1.36)), 'deep': (.30, (1.7, 1.5, 1.6))}[tone]
     m, n = material('skin')
     a = lambda k, out=2: n('ShaderNodeAttribute', out, _set={'attribute_name': k})
     p = a('rest', 1)
@@ -143,10 +179,10 @@ def skin(tone):
     fine = n('ShaderNodeTexNoise', Vector=p, Scale=60., Detail=4., Roughness=.6)
     red = n.math('ADD', n.math('MULTIPLY', a('red'), .62), n.ramp(blotch, .42, .72, 0., .30), True)
     col = n.mix(red, base, flush)
-    col = n.mix(n.ramp(fine, .35, .7, 0., .22), col, tuple(x * .78 for x in base[:3]) + (1,))
+    col = n.mix(n.ramp(fine, .35, .7, 0., life), col, tuple(x * .78 for x in base[:3]) + (1,))
     veins = n.math('ABSOLUTE', n.math('SUBTRACT', n('ShaderNodeTexNoise', Vector=p, Scale=2.1, Detail=1., Distortion=.8), .5))
     col = n.mix(n.ramp(veins, .03, .0, 0., .16), col, (base[0] * .62, base[1] * .95, base[2] * 1.15, 1))
-    col = n.mix(nail, col, (min(1, base[0] * 1.12), base[1] * .98, base[2] * 1.08, 1))
+    col = n.mix(nail, col, tuple(min(1, x * k) for x, k in zip(base, polish)) + (1,))
     # crossed skin lines, pores, and the folds over each joint
     warp = n('ShaderNodeVectorMath', _set={'operation': 'ADD'}, i0=p, i1=n('ShaderNodeVectorMath', _set={'operation': 'SCALE'}, i0=n('ShaderNodeTexNoise', 1, Vector=p, Scale=38.), Scale=.016))
     lines = n('ShaderNodeTexVoronoi', _set={'feature': 'DISTANCE_TO_EDGE'}, Vector=warp, Scale=95.)
@@ -156,7 +192,7 @@ def skin(tone):
     h = n.math('ADD', n.math('MULTIPLY', n.ramp(lines, 0., .22), .11), n.math('MULTIPLY', n.ramp(pores, 0., .5), .14))
     h = n.math('ADD', h, n.math('MULTIPLY', n.math('MULTIPLY', fold, a('crease')), 1.7))
     h = n.math('MULTIPLY', h, n.math('SUBTRACT', 1., nail))
-    b = n('ShaderNodeBump', Strength=.42, Distance=.0045, Height=h)
+    b = n('ShaderNodeBump', Strength=.42 if tone == 'light' else .75, Distance=.0045, Height=h)
     rough = n.mix(nail, n.ramp(fine, .3, .7, .40, .54), (.24, .24, .24, 1))
     n.out(n('ShaderNodeBsdfPrincipled', Base_Color=col, Roughness=rough, Subsurface_Weight=n.ramp(nail, 0., 1., .32, .15), Subsurface_Radius=(1., .36, .21), Subsurface_Scale=.030,
             Specular_IOR_Level=.42, Coat_Weight=n.math('MULTIPLY', nail, .35), Coat_Roughness=.12, Normal=b))

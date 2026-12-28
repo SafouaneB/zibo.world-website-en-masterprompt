@@ -11,7 +11,7 @@ from .budget import BudgetError, require_free
 def render(slug, scale=None):
     db, c = store.connect(), store.concept(slug)
     miss = brand.gaps(brand.plan(c))
-    if miss and not c.get('predates_standard'):
+    if miss:
         raise RuntimeError(f'{slug} does not meet BRAND.md yet: {"; ".join(miss)}')
     require_free('blender', db, f'render {slug}')
     store.set_video(db, slug, 'rendering')

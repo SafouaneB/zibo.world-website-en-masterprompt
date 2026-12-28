@@ -4,8 +4,10 @@ Everything here is CC0 (public domain): free for commercial use, no attribution 
 
 | File | Source |
 | --- | --- |
-| `hand.npz` | "Hand - Realistic", Blender Studio Human Base Meshes 1.4.1, CC0 |
-| `hdri/warehouse.exr` | `@pmndrs/assets` 1.7.0 (npm), CC0 |
+| `arm.npz` | Right hand and forearm cut from the MakeHuman base mesh (CC0), as shipped in `anny` 0.6.2 (PyPI) |
+| `hdri/kitchen_6e97c99a.exr`, `hdri/kitchen_2e5a5d3a.exr` | Room panoramas by Esparza Rudy, dataset `leodriesch/open-hdri-1k` (Hugging Face), CC0 |
+| `tex/grain.jpg` | Poly Haven `american_walnut_veneer`, CC0; made greyscale and 4k |
+| `tex/linen.jpg` | Poly Haven `rough_linen`, CC0; made greyscale |
 | `sound/thunder-crack.ogg` | Freesound 328391, davidhrivnak, CC0 |
 | `sound/thunder-clap.ogg` | Freesound 244693, pabloepc, CC0 |
 | `sound/thunder-near.ogg` | Freesound 336314, supercell10, CC0 |

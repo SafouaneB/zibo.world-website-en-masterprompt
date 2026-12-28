@@ -38,19 +38,19 @@ The films show fictional products and look real. "Fictional concept. Not a real 
 ## Brand standard
 
 [BRAND.md](BRAND.md) is the permanent standard. `python -m uninvented brand` shows where each film stands. New films cannot be rendered until their plan meets it.
-UNDO and Rain Jar were made before it. They are marked `predates_standard`, so they stay usable, but their gaps are still listed.
+UNDO and Rain Jar were both remade to meet it.
 
 ## Add a product
 
-1. Copy a file in `concepts/` and change the text, timing, shots, sounds and captions. Remove `predates_standard`.
-2. Add `scenes/<slug>.py` with `SECONDS`, `build()` and `frame(t)`. `scenes/film.py` has the photographic studio: lighting, lenses, glass, metal, stone, particles and the gloved hand. `scenes/liquid.py` simulates water.
+1. Copy a file in `concepts/` and change the text, timing, shots, sounds and captions.
+2. Add `scenes/<slug>.py` with `SECONDS`, `build()` and `frame(t)`. `scenes/film.py` has the photographic studio: lighting, lenses, glass, metal and particles. `scenes/rooms.py` has the real settings (scanned wood and linen, window sun, things on the table, city at night). `scenes/people.py` has a bare hand that can point, press and grip. `scenes/liquid.py` simulates water.
    In the concept, `"look": "film"` gives the lens bloom, grain and quiet type, and needs a `"disclosure"` line.
 3. Try single frames: `python uninvented/scenes/<slug>.py /tmp/test --only 0,60,200`
 4. `python -m uninvented make <slug>`
 
 ## Limits
 
-Without a graphics card, full-size rendering is slow. The hand wears a glove because the free model has no fingernails or skin detail. Everything is CGI; there is no filmed footage in it.
+Without a graphics card, full-size rendering is slow. Everything is CGI; there is no filmed footage in it.
 Third-party assets are all CC0 and listed in `assets/CREDITS.md`.
 
 ## Voice

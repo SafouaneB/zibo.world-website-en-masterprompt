@@ -204,3 +204,83 @@ def mug(m, at, r=.40, h=.92, turn=0.):
     q.parent = o
     o.location, o.rotation_euler = at, (0, 0, math.radians(turn))
     return o
+
+
+def book(cover, w, d, h, at, turn=0.):
+    """Cloth-bound: boards, rounded spine, and a block of pages with visible leaves."""
+    pages, n = material('pages')
+    z = n('ShaderNodeSeparateXYZ', 2, Vector=n('ShaderNodeTexCoord', 'Object'))
+    leaf = n('ShaderNodeTexNoise', _set={'noise_dimensions': '1D'}, W=n.math('MULTIPLY', z, 160.), Detail=2.)
+    n.out(n('ShaderNodeBsdfPrincipled', Base_Color=n.mix(n.ramp(leaf, .3, .7), (.50, .42, .30, 1), (.74, .67, .54, 1)), Roughness=.9, Normal=n('ShaderNodeBump', Strength=.4, Distance=.006, Height=leaf)))
+    root = bpy.data.objects.new('book', None)
+    bpy.context.collection.objects.link(root)
+    b = .035
+    for (sx, sy, sz), (x, y, z_), m, r in (((w - .10, d - .10, h - 2 * b), (0, -.01, h / 2), pages, .004), ((w, d, b), (0, 0, b / 2), cover, .012), ((w, d, b), (0, 0, h - b / 2), cover, .012), ((b, d, h), (-w / 2 + b / 2, 0, h / 2), cover, .015)):
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        o = bpy.context.object
+        o.scale = (sx, sy, sz)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        o.location, o.parent = (x, y, z_), root
+        v = o.modifiers.new('b', 'BEVEL')
+        v.width, v.segments = r, 3
+        o.data.materials.append(m)
+    root.location, root.rotation_euler = at, (0, 0, math.radians(turn))
+    return root
+
+
+def bookcloth(name, col):
+    m, n = material(name)
+    p = n('ShaderNodeTexCoord', 'Object')
+    g = n('ShaderNodeRGBToBW', Color=n('ShaderNodeTexImage', _set={'image': picture('linen.jpg'), 'projection': 'BOX'}, Vector=n('ShaderNodeMapping', Vector=p, Scale=(.5,) * 3)))
+    n.out(n('ShaderNodeBsdfPrincipled', Base_Color=n.mix(n.ramp(g, .2, .8), tuple(v * .6 for v in col[:3]) + (1,), col), Roughness=.8, Normal=n('ShaderNodeBump', Strength=.35, Distance=.006, Height=g)))
+    return m
+
+
+def lamp(at, power, s=1.):
+    """A small table lamp: turned base, linen shade that glows from the bulb inside."""
+    base = add('lampbase', lathe(round_profile([(0, 0), (.62, 0), (.62, .07), (.10, .12), (.075, .3), (.075, 2.05), (0, 2.05)], [0, .02, .03, .08, .03, .01, 0], 5), 96), brushed('brass', '#b08a4a', .28))
+    m, n = material('shade')
+    p = n('ShaderNodeTexCoord', 'Object')
+    g = n('ShaderNodeRGBToBW', Color=n('ShaderNodeTexImage', _set={'image': picture('linen.jpg'), 'projection': 'BOX'}, Vector=n('ShaderNodeMapping', Vector=p, Scale=(.4,) * 3)))
+    z = n('ShaderNodeSeparateXYZ', 2, Vector=p)
+    fall = n.math('SUBTRACT', 1., n.math('MULTIPLY', n.math('ABSOLUTE', n.math('SUBTRACT', z, 2.2)), .55))
+    glow = n('ShaderNodeEmission', Color=(1., .56, .24, 1), Strength=n.math('MULTIPLY', n.value('glow', 2.2), n.math('MULTIPLY', fall, n.ramp(g, 0., 1., .75, 1.1))))
+    n.out(n('ShaderNodeAddShader', i0=n('ShaderNodeBsdfPrincipled', Base_Color=(.62, .52, .40, 1), Roughness=.9), i1=glow))
+    shade = add('shade', lathe([(1.02, 1.62), (.70, 2.95), (.685, 2.95), (1.005, 1.62)], 96), m)
+    shade.parent = base
+    base.location, base.scale = at, (s,) * 3
+    l = bpy.data.lights.new('bulb', 'POINT')
+    l.energy, l.color, l.shadow_soft_size = power, (1, .62, .32), .22 * s
+    o = bpy.data.objects.new('bulb', l)
+    bpy.context.collection.objects.link(o)
+    o.location = Vector(at) + Vector((0, 0, 2.15 * s))
+    return m, o
+
+
+def city(count, left, right, seed=3, strength=1.9, far=140.):
+    """Lit windows across the street, between two compass angles in degrees (0 = straight ahead). Drawn as soft discs already, because pin-sharp
+    points behind a wide aperture would flicker at the sample counts used here."""
+    r = random.Random(seed)
+    tones = []
+    for i, c in enumerate(((1, .55, .22), (1, .72, .42), (.95, .92, .85), (.55, .75, 1))):
+        m, n = material(f'window{i}')
+        n.out(n('ShaderNodeEmission', Color=c + (1,), Strength=strength * (1, .8, .55, .5)[i]))
+        tones.append(m)
+    bms = [bmesh.new() for _ in tones]
+    blocks = [(r.uniform(left, right), r.uniform(1.6, 3.4), r.uniform(6, 26)) for _ in range(9)]      # towers: angle, half width, height in degrees
+    for _ in range(count):
+        a, w, h = r.choice(blocks)
+        az = a + round(r.uniform(-w, w) / .55) * .55
+        if not left < az < right:
+            continue
+        el = -2 + round(r.uniform(0, h) / .8) * .8
+        az, el, s = math.radians(az), math.radians(el), r.uniform(.75, 1.25)
+        p = Vector((math.sin(az) * far, math.cos(az) * far, math.tan(el) * far))
+        x = Vector((math.cos(az), -math.sin(az), 0))
+        b = bms[r.choices(range(4), (5, 6, 3, 1))[0]]
+        b.faces.new([b.verts.new(p + x * s * u + Vector((0, 0, 1)) * s * v) for u, v in ((math.cos(q * math.pi / 8), math.sin(q * math.pi / 8)) for q in range(16))])
+    for b, m in zip(bms, tones):
+        me = bpy.data.meshes.new('windows')
+        b.to_mesh(me)
+        o = add('windows', me, m, smooth_faces=False)
+        o.visible_diffuse = o.visible_shadow = False
