@@ -18,11 +18,11 @@ npm run preview    # look at dist/ locally
 ## Put it online
 
 `dist/` is a plain static site. Netlify, Vercel, Cloudflare Pages and ordinary web hosting all work.
-Build command `npm run build`, output folder `dist`. Set these variables before building (or put them in `.env.local`):
+On Netlify and Vercel you only import this repository: the build settings are in `netlify.toml` and `vercel.json`, and the site address is picked up by itself. Elsewhere: build command `npm run build`, output folder `dist`. You can set these variables before building (or put them in `.env.local`):
 
 | Variable | Example | Without it |
 | --- | --- | --- |
-| `VITE_SITE_URL` | `https://your-domain.com` | No canonical links, sitemap or absolute share image. Links shared in chat apps show no picture. |
+| `VITE_SITE_URL` | `https://your-domain.com` | Netlify and Vercel fill it in. Elsewhere: no canonical links, sitemap or absolute share image. Links shared in chat apps show no picture. |
 | `VITE_TRANSMISSION_ENDPOINT` | `https://formspree.io/f/...` | The form sends nothing. It says so and lets people copy their idea instead. |
 
 The endpoint must accept a JSON POST (`suggestion`, `name`, `email`) and answer 2xx on receipt. Only then does the visitor see "Transmission received".
@@ -42,6 +42,8 @@ Add a privacy notice before you collect names or email addresses.
 
 **Publish an episode:** put the mp4 and a jpg poster in `public/media/`, then give the episode the same video fields as Earth Log #001. The "Coming soon" label disappears by itself.
 
+**Only on Instagram so far?** Give the episode `posted: true` and its card links to the profile, or `link: 'https://www.instagram.com/reel/...'` to open that exact reel.
+
 **Add an outfit:** new clothing needs geometry in `tools/zibo_model.py`, then `tools/build_glb.py` and `tools/render.py` (Blender's `bpy`, Python), then `tools/images.py`. Add the entry to `cosmetics.ts` last.
 
 **Analytics:** `src/analytics.ts` lists the events. Nothing is measured until you call `setAnalytics()`. Ask for consent first where the law requires it.
@@ -56,7 +58,7 @@ Add a privacy notice before you collect names or email addresses.
 ## Still missing
 
 - Domain and hosting (test the share image once the domain is live)
-- Videos for Earth Logs 002 to 007 and 012
+- Videos for Earth Logs 002 to 007 and 012 (003, 005 and 012 link to Instagram)
 - Transmission endpoint and a privacy notice
 - Business email, TikTok and YouTube addresses
 - Analytics service

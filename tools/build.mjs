@@ -2,6 +2,9 @@
 import { execSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { loadEnv } from 'vite'
+// Netlify and Vercel know the public address: use it unless VITE_SITE_URL is set.
+const host = process.env.URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+if (host && !loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_URL) process.env.VITE_SITE_URL = host
 const run = (c) => execSync(c, { stdio: 'inherit' })
 run('npx tsc --noEmit'); run('npx vite build --outDir dist'); run('npx vite build --ssr src/prerender.tsx --outDir .ssr')
 const { render, routes } = await import(new URL('../.ssr/prerender.js', import.meta.url).href)

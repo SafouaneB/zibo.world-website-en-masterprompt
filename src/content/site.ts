@@ -5,7 +5,7 @@ export const site = {
   /** Production address without trailing slash, set through VITE_SITE_URL once the domain is confirmed. */
   url: (import.meta.env.VITE_SITE_URL ?? '') as string,
   social: {
-    instagram: { label: 'Instagram', handle: '@ziboonearth', url: 'https://www.instagram.com/ziboonearth' },
+    instagram: { label: 'Instagram', handle: '@zibo.world', url: 'https://www.instagram.com/zibo.world/' },
     /** Fill in when the accounts exist. null = shown nowhere. */
     tiktok: null as null | { label: string; handle: string; url: string },
     youtube: null as null | { label: string; handle: string; url: string },
