@@ -1,19 +1,19 @@
 1
-00:00:01,650 --> 00:00:03,000
-Not the good glass.
+00:00:02,400 --> 00:00:04,300
+It broke five seconds ago.
 
 2
-00:00:03,350 --> 00:00:05,000
-There is a button for this.
+00:00:05,350 --> 00:00:06,700
+Accidents happen.
 
 3
-00:00:06,450 --> 00:00:08,400
-It takes back the last five seconds.
+00:00:06,950 --> 00:00:08,500
+Press undo.
 
 4
-00:00:09,200 --> 00:00:10,800
-As if it never happened.
+00:00:09,300 --> 00:00:11,200
+And they un-happen.
 
 5
-00:00:11,350 --> 00:00:14,500
+00:00:11,800 --> 00:00:15,000
 Undo. A fictional concept.
