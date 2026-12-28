@@ -47,7 +47,8 @@ def material(name):
     return m, Nodes(m.node_tree)
 
 
-def photo_studio(spp, scale, hdri, strength, turn):
+def photo_studio(spp, scale, hdri, strength, turn, cool=.62, soften=2.2):
+    """cool: how far the room is pushed towards blue; soften: blur of the panorama in pixels."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
@@ -69,15 +70,16 @@ def photo_studio(spp, scale, hdri, strength, turn):
     w.node_tree.nodes.clear()
     n = Nodes(w.node_tree)
     img = bpy.data.images.load(os.path.join(ASSETS, 'hdri', hdri))
-    px = np.array(img.pixels[:], 'f4').reshape(img.size[1], img.size[0], 4)      # small capture: smooth away its compression ringing
-    f = [np.exp(-2 * (math.pi * 2.2 * np.fft.fftfreq(k)) ** 2) for k in px.shape[:2]]
-    for ch in range(3):
-        px[..., ch] = np.maximum(np.fft.ifft2(np.fft.fft2(px[..., ch]) * f[0][:, None] * f[1][None]).real, 0)
-    img.pixels.foreach_set(px.ravel())
-    img.pack()
+    if soften:
+        px = np.array(img.pixels[:], 'f4').reshape(img.size[1], img.size[0], 4)      # small capture: smooth away its compression ringing
+        f = [np.exp(-2 * (math.pi * soften * np.fft.fftfreq(k)) ** 2) for k in px.shape[:2]]
+        for ch in range(3):
+            px[..., ch] = np.maximum(np.fft.ifft2(np.fft.fft2(px[..., ch]) * f[0][:, None] * f[1][None]).real, 0)
+        img.pixels.foreach_set(px.ravel())
+        img.pack()
     v = n('ShaderNodeMapping', Vector=n('ShaderNodeTexCoord', 'Generated'), Rotation=(0, 0, math.radians(turn)))
     col = n('ShaderNodeTexEnvironment', _set={'image': img}, Vector=v)
-    col = n.mix(.62, col, n('ShaderNodeMix', 2, _set={'data_type': 'RGBA', 'blend_type': 'MULTIPLY'}, i0=1., i6=col, i7=(.42, .62, 1., 1)))
+    col = n.mix(cool, col, n('ShaderNodeMix', 2, _set={'data_type': 'RGBA', 'blend_type': 'MULTIPLY'}, i0=1., i6=col, i7=(.42, .62, 1., 1)))
     bg = n('ShaderNodeBackground', Color=col, Strength=strength)
     o = w.node_tree.nodes.new('ShaderNodeOutputWorld')
     w.node_tree.links.new(bg, o.inputs[0])

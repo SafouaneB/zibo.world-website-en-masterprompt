@@ -1,15 +1,16 @@
-"""No. 001 UNDO, premium cut: a tumbler of water breaks on stone, a finger presses a glass button, and the accident runs backwards.
+"""No. 001 UNDO: on a sunlit kitchen table a broken glass becomes whole again. Then we see how: it falls, a finger presses a button, and the accident runs backwards.
 The break is simulated once (glass fragments as rigid bodies, water as particles) and replayed at any speed, in either direction."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from film import *
+from people import *
+from rooms import *
 from mathutils.geometry import delaunay_2d_cdt
 import liquid
 
-SECONDS = 14.5
+SECONDS = 15.0
 # cuts in film time; mirrored in concepts/undo.json
-BREAK, AFTER, BUTTON, PRESS, REWIND, WHOLE, END = 0., 1.5, 3.1, 5.0, 6.2, 9.0, 11.0
-CLICK = 5.55
+OPEN, CALM, FALL, PRESS, REWIND, END = 0., 2.2, 4.4, 6.8, 8.7, 11.5
+CLICK = 7.72
 R, TH, HT, BASE = .38, .032, .95, .11           # tumbler: outer radius, wall, height, base thickness
 LEVEL = .62                                     # water line
 LEAN = math.radians(6)
@@ -302,6 +303,9 @@ def show_accident(e):
         a, b = Matrix(st['M'][i][k]).to_quaternion(), Matrix(st['M'][i + 1][k]).to_quaternion()
         o.location, o.rotation_quaternion = X[k], a.slerp(b, f)
     w = (st['water'][i].astype('f4') * (1 - f) + st['water'][i + 1].astype('f4') * f) / 65535 * 8 - (SPAN, SPAN, 0)
+    if len(st.get('stray', ())) != len(w):          # drops in the air drift off the solver's even spacing
+        st['stray'] = np.random.default_rng(9).normal(0, 1, w.shape).clip(-2, 2)
+    w = w + st['stray'] * (.075 * np.clip((w[:, 2:] - .10) / .5, 0, 1) * smooth(.02, .10, e))
     fine = e < .16
     calm = smooth(.12, .5, e)            # drops pull together into a sheet as the water comes to rest
     v, t = liquid.surface(w, .017 if fine else .022, .050 + .040 * calm, .42 + 1.5 * calm)
@@ -351,7 +355,7 @@ def stand(t, since):
     v = st['stillco'].copy()
     top = st['stilltop']
     r = np.hypot(v[top, 0], v[top, 1])
-    v[top, 2] += v[top, 0] * sway + .010 * math.exp(-since * 1.1) * np.cos(r * 26 - since * 15)
+    v[top, 2] += v[top, 0] * sway + .013 * math.exp(-since * .8) * np.cos(r * 26 - since * 15)
     st['still'].data.vertices.foreach_set('co', v.astype('f4').ravel())
     st['still'].data.update()
 
@@ -451,104 +455,99 @@ def button():
         o.parent = root
 
 
-def finger():
-    """One gloved finger over the button, the others folded away."""
-    rig, parts = glove(190., .28)
-    hold = bpy.data.objects.new('hold', None)
-    bpy.context.collection.objects.link(hold)
-    rig.parent = hold
-    zx = Vector((.62, .42, .66)).normalized()               # up the arm
-    yx = Vector((-.30, -.20, -1.)).normalized()             # out of the palm
-    yx = (yx - yx.dot(zx) * zx).normalized()
-    place = Matrix((yx.cross(zx), yx, zx)).transposed()
-    tip = Vector((BX + .01, BY + .01, BTOP + .055))
-    place4 = place.to_4x4()
-    place4.translation = tip - place @ Vector((.33, .13, -1.21))
-    rig.matrix_local = place4
-    st['hold'], st['handparts'] = hold, parts
-    for name, p in (('index', None), ('middle', (-.02, .44, -.62)), ('ring', (-.28, .45, -.58)), ('little', (-.50, .40, -.50)), ('thumb', (.20, .46, -.40))):
-        e = bpy.data.objects.new('t_' + name, None)
-        bpy.context.collection.objects.link(e)
-        e.parent = hold
-        e.location = tip if p is None else place4 @ Vector(p)
-        c = rig.pose.bones[name + '2'].constraints.new('IK')
-        c.target, c.chain_count, c.iterations = e, 3, 300
+def kitchen():
+    """Somebody's breakfast table."""
+    tabletop(wood('oak', *OAK), -8, 8, -4.7, 4.3)
+    st['sun'] = sunlight((.75, -.80, -.62), 11, (1, .84, .64), at=(.35, .1, 0), leaves=60)
+    stone = ceramic('stone', (.62, .57, .49, 1), .7)
+    bowl(stone, 1.05, .62, (-2.7, 2.9, 0))
+    p = peel()
+    for at_, s, turn in (((-2.95, 2.85, .52), .40, (1.4, .3, 0)), ((-2.25, 3.05, .50), .38, (1.5, .2, 1.2)), ((-2.6, 2.5, .55), .37, (1.3, 0, 2.4)), ((-2.65, 3.0, .92), .39, (1.5, .4, .6))):
+        lemon(p, at_, s, turn)
+    herb((3.1, 3.1, 0), 1.15)
+    mug(ceramic('blue', (.10, .17, .22, 1), .3), (1.05, 3.6, 0), turn=200)
+    cloth(linen('napkin', (.60, .56, .48, 1)), 3.0, 2.2, (-4.6, .8, 0), 24)
+
+
+def hand():
+    a = st['arm'] = Arm('light', {'knit': True, 'color': (.62, .55, .44, 1)})
+    a.pose(POINTING)
+    st['fill'] = softbox('fill', (-1.9, -3.4, 2.7), (BX, BY, .7), 1.1, 1.1, 0, (1, .92, .82))
+
+
+def reach(off):
+    st['arm'].place((-.86, .16, -.36), (.45, .22, -.85), 'index', Vector((BX + .03, BY + .07, BTOP - .012)) + Vector(off), .055)
 
 
 def build(spp, scale):
-    photo_studio(spp, scale, 'warehouse.exr', .16, 60)
+    photo_studio(spp, scale, 'kitchen_6e97c99a.exr', .62, 270, 0, 0)
     accident()
     tumbler()
     button()
-    stone_table()
-    finger()
-    softbox('left', (-3.6, 1.4, 1.9), (0, 0, .4), .6, 3.4, 120, (.82, .91, 1))
-    softbox('right', (3.6, 2.2, 1.7), (.3, 0, .4), .5, 3.0, 110, (1, .84, .66))
-    st['top'] = softbox('top', (.4, 1.0, 4.4), (.3, -.2, .2), 2.2, 1.2, 85, (.95, .97, 1))
-    back = softbox('back', (-.4, 5.2, 1.1), (0, 0, .4), 4.6, .5, 70, (.70, .84, 1))         # low and wide: draws every edge of glass and water
-    key = softbox('key', (-2.2, -3.0, 3.6), (.3, -.3, .1), .8, .8, 60, (1, .96, .90))
-    key.visible_transmission = key.visible_glossy = False
-    back.visible_transmission = False
+    kitchen()
+    hand()
 
 
 def lerp(x, y, p, q, t):
     return mix(x, y, (t - p) / (q - p))
 
 
-def eased(x, y, p, q, t):
-    return mix(x, y, smooth(p, q, t))
-
-
 def moment(t):
-    """Film time to accident time."""
-    if t < AFTER:
-        return -.010 + t / .16 * .010 if t < .16 else .070 * ((t - .16) / (AFTER - .16)) ** .80
-    if t < BUTTON:
-        return .16 + (t - AFTER) * .85
+    """Film time to accident time; None once the glass is whole and standing."""
+    if t < CALM:          # hangs in the air, then closes
+        return None if t >= 1.55 else float(np.interp(t, [0, .35, .70, 1.0, 1.25, 1.42, 1.55], [.078, .070, .055, .038, .022, .010, 0.]))
+    if t < FALL:
+        return None
+    if t < PRESS:
+        return float(np.interp(t - FALL, [0, .42, 1.55, 2.0, 2.4], [-.030, 0., .062, .16, .42]))
     if t < REWIND:
         return LAST
-    u = (t - REWIND) / 2.35          # rushes back, hangs in the air, then closes
-    return float(np.interp(u, [0, .10, .24, .36, .50, .66, .80, .92, 1.], [1.25, .80, .24, .105, .070, .052, .034, .012, 0.]))
+    if t >= REWIND + 1.95:
+        return None
+    return float(np.interp(t - REWIND, [0, .2, .45, .75, 1.1, 1.45, 1.75, 1.95], [1.25, .70, .22, .095, .062, .036, .012, 0.]))
 
 
 def frame(t):
-    whole = REWIND + 2.35
-    if t >= whole:
-        stand(t, t - whole)
+    e = moment(t)
+    if e is None:
+        stand(t, t - 1.55 if t < FALL else t - REWIND - 1.95)
     else:
-        show_accident(moment(t))
+        show_accident(e)
     push = smooth(CLICK - .10, CLICK, t) * (1 - smooth(CLICK + .30, CLICK + .5, t))
     st['cap'].location[2] = -.030 * push
-    lit = smooth(CLICK - .02, CLICK + .06, t)
-    pulse = lit * (.65 + .35 * math.cos((t - CLICK) * 9)) if t < whole else .35
-    st['halo'].node_tree.nodes['glow'].outputs[0].default_value = 1.2 + 9 * pulse
-    st['arrow'].node_tree.nodes['glow'].outputs[0].default_value = 1.8 + 5 * pulse
-    hands = BUTTON <= t < REWIND
-    for o in st['handparts']:
-        o.hide_render = not hands
+    after = REWIND + 1.95
+    if t < CALM:
+        pulse = 1 - .7 * smooth(1.5, 2.1, t)
+    elif t < CLICK - .02:
+        pulse = .25
+    elif t < after:
+        pulse = smooth(CLICK - .02, CLICK + .06, t) * (.75 + .25 * math.cos((t - CLICK) * 9))
+    else:
+        pulse = .3 + .7 * (1 - smooth(after, after + 1.2, t))
+    st['halo'].node_tree.nodes['glow'].outputs[0].default_value = 1.5 + 14 * pulse
+    st['arrow'].node_tree.nodes['glow'].outputs[0].default_value = 2.5 + 8 * pulse
+    hands = PRESS <= t < REWIND
+    st['arm'].show(hands)
+    st['fill'].data.energy = 46 if hands else 0
     if hands:
-        come = 1 - smooth(BUTTON + .75, CLICK - .35, t)
-        go = smooth(CLICK + .30, REWIND + .25, t)
-        z = .16 * (1 - smooth(CLICK - .42, CLICK - .10, t))
-        st['hold'].location = (1.25 * come + .3 * go, .85 * come + .2 * go, 1.05 * come + z + .45 * go - .030 * push)
-    st['top'].data.energy = 34 if BUTTON <= t < REWIND else 85
-    if t < AFTER:           # low and close as it lands
-        shoot(lerp((-.9, -4.1, .62), (-.45, -3.7, .74), 0, AFTER, t), lerp((0, 0, .62), (.05, 0, .52), 0, AFTER, t), 62, 8, (0, -.25, .4))
-    elif t < BUTTON:        # what is left of it
-        b = Vector(st['X'][-1][-1])
-        shoot(tuple(b + Vector(lerp((-1.7, -3.5, 1.15), (-1.2, -3.45, 1.0), AFTER, BUTTON, t))), (b.x + .05, b.y, .42), 60, 5.6, (b.x, b.y - .3, .2))
-    elif t < PRESS:         # the button beside it
-        shoot(lerp((.55, -4.9, 2.35), (.85, -4.3, 2.05), BUTTON, PRESS, t), lerp((1.14, -.62, .42), (1.22, -.75, .36), BUTTON, PRESS, t), 64, 4, (BX, BY - .2, .17))
+        come = 1 - smooth(PRESS - .3, CLICK - .25, t)
+        z = .13 * (1 - smooth(CLICK - .34, CLICK - .09, t))
+        go = smooth(CLICK + .34, REWIND + .4, t)
+        reach((.40 * come + .30 * go, .45 * come + .35 * go, .50 * come + z + .42 * go - .030 * push))
+    if t < CALM:            # the impossible, first
+        shoot(lerp((-.95, -4.9, .95), (-.55, -4.3, .92), OPEN, CALM, t), lerp((.12, 0, .74), (.08, 0, .72), OPEN, CALM, t), 58, 8, (0, -.25, .4))
+    elif t < FALL:          # calm water, whole glass
+        shoot(lerp((-1.30, -2.35, 1.72), (-.85, -2.30, 1.52), CALM, FALL, t), lerp((.02, 0, .60), (.02, 0, .58), CALM, FALL, t), 66, 5.6, (0, -.30, .64))
+    elif t < PRESS:         # how it broke: the whole kitchen looks on
+        shoot(lerp((1.75, -7.0, 1.95), (1.45, -6.2, 1.70), FALL, PRESS, t), lerp((.62, 0, .86), (.62, 0, .74), FALL, PRESS, t), 56, 5.6, (.1, -.3, .4))
     elif t < REWIND:        # the press
-        shoot(lerp((.45, -2.75, 1.62), (.70, -2.65, 1.45), PRESS, REWIND, t), (BX + .02, BY + .02, .22), 72, 4, (BX - .02, BY - .1, BTOP))
-    elif t < WHOLE:         # everything comes back while the camera walks round it
-        a = math.radians(-118 + 62 * smooth(REWIND, WHOLE, t))
-        d = 4.7 - .7 * smooth(REWIND, WHOLE, t)
-        shoot((d * math.cos(a), d * math.sin(a), 1.25 - .45 * smooth(REWIND, WHOLE, t)), (.05, 0, .50), 58, 8, (0, 0, .4))
-    elif t < END:           # calm water, whole glass
-        shoot(lerp((-1.0, -3.3, 1.55), (-.55, -3.0, 1.36), WHOLE, END, t), lerp((0, 0, .72), (0, 0, .70), WHOLE, END, t), 66, 5.6, (0, -.33, .72))
-    else:                   # portrait: the button in front, the glass as it was
-        shoot(lerp((3.45, -4.7, 2.3), (3.05, -4.35, 2.1), END, SECONDS, t), (.66, -.44, .76), 58, 4, (BX, BY - .3, .15))
+        shoot(lerp((.10, -2.95, 1.55), (.35, -2.80, 1.38), PRESS, REWIND, t), (BX + .06, BY + .04, .30), 66, 4.5, (BX - .02, BY - .1, BTOP))
+    elif t < END:           # it all comes back while the camera walks round
+        a = math.radians(-122 + 52 * smooth(REWIND, END, t))
+        d = 5.0 - .6 * smooth(REWIND, END, t)
+        shoot((d * math.cos(a), d * math.sin(a), 1.30 - .35 * smooth(REWIND, END, t)), (.10, 0, .60), 56, 8, (0, 0, .4))
+    else:                   # breakfast goes on
+        shoot(lerp((2.9, -6.4, 2.3), (2.5, -5.9, 2.05), END, SECONDS, t), lerp((.52, -.2, 1.02), (.55, -.2, .98), END, SECONDS, t), 54, 4.5, (.7, -.65, .3))
 
 
 if __name__ == '__main__':

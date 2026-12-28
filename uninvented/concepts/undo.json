@@ -3,118 +3,103 @@
  "number": 1,
  "name": "UNDO",
  "tagline": "A button for the last five seconds.",
- "seconds": 14.5,
+ "seconds": 15.0,
  "accent": "#ffd9b0",
  "look": "film",
  "disclosure": "Fictional concept. Not a real product.",
  "voice_speed": 0.9,
- "predates_standard": true,
- "reveal": 6.2,
+ "reveal": 0,
  "shots": [
-  {"at": 0, "kind": "product", "place": "studio"},
-  {"at": 1.5, "kind": "product", "place": "studio"},
-  {"at": 3.1, "kind": "product", "place": "studio", "human": true},
-  {"at": 5.0, "kind": "macro", "place": "studio", "human": true},
-  {"at": 6.2, "kind": "product", "place": "studio"},
-  {"at": 9.0, "kind": "product", "place": "studio"},
-  {"at": 11.0, "kind": "product", "place": "studio"}
+  {
+   "at": 0,
+   "kind": "everyday",
+   "place": "kitchen"
+  },
+  {
+   "at": 2.2,
+   "kind": "macro",
+   "place": "kitchen"
+  },
+  {
+   "at": 4.4,
+   "kind": "everyday",
+   "place": "kitchen"
+  },
+  {
+   "at": 6.8,
+   "kind": "macro",
+   "place": "kitchen",
+   "human": true
+  },
+  {
+   "at": 8.7,
+   "kind": "product",
+   "place": "kitchen"
+  },
+  {
+   "at": 11.5,
+   "kind": "everyday",
+   "place": "kitchen"
+  }
  ],
  "lines": [
   {
-   "at": 1.65,
-   "to": 3.0,
-   "text": "Not the good glass.",
-   "vo": "Not the good glass.",
-   "vo_at": 1.6
+   "at": 2.4,
+   "to": 4.3,
+   "text": "It broke five seconds ago.",
+   "vo": "It broke five seconds ago.",
+   "vo_at": 2.3
   },
   {
-   "at": 3.35,
-   "to": 5.0,
-   "text": "There is a button for this.",
-   "vo": "There is a button for this.",
-   "vo_at": 3.35
+   "at": 5.35,
+   "to": 6.7,
+   "text": "Accidents happen.",
+   "vo": "Accidents happen.",
+   "vo_at": 5.25
   },
   {
-   "at": 6.45,
-   "to": 8.4,
-   "text": "The last five seconds.",
-   "vo": "It takes back the last five seconds.",
-   "vo_at": 6.4
+   "at": 6.95,
+   "to": 8.5,
+   "text": "Press Undo.",
+   "vo": "Press undo.",
+   "vo_at": 6.85
   },
   {
-   "at": 9.2,
-   "to": 10.8,
-   "text": "As if it never happened.",
-   "vo": "As if it never happened.",
-   "vo_at": 9.25
+   "at": 9.3,
+   "to": 11.2,
+   "text": "And they un-happen.",
+   "vo": "And they un-happen.",
+   "vo_at": 9.6
   },
   {
-   "at": 11.35,
-   "to": 14.5,
+   "at": 11.8,
+   "to": 15.0,
    "title": true,
    "text": "Undo",
    "sub": "Uninvented No. 001",
    "vo": "Undo. A fictional concept.",
-   "vo_at": 11.4
+   "vo_at": 11.95
   }
  ],
  "events": [
   {
-   "at": 0.15,
-   "file": "glass-smash",
-   "gain": 0.95,
+   "at": 0,
+   "file": "glass-slow",
+   "gain": 0.55,
    "for": 1.5,
-   "fade": 0.9
-  },
-  {
-   "at": 0.16,
-   "file": "glass-water",
-   "gain": 0.5,
-   "for": 1.4,
-   "fade": 0.8
-  },
-  {
-   "at": 0.25,
-   "file": "glass-slow",
-   "gain": 0.5,
-   "for": 1.3,
-   "fade": 0.7
-  },
-  {
-   "at": 0.22,
-   "file": "splash",
-   "gain": 0.4,
-   "for": 1.2,
-   "fade": 0.6
-  },
-  {
-   "at": 5.55,
-   "file": "dial",
-   "gain": 0.65
-  },
-  {
-   "at": 5.62,
-   "sound": "whoosh_reversed",
-   "gain": 0.35
-  },
-  {
-   "at": 6.2,
-   "file": "glass-slow",
-   "gain": 0.45,
-   "for": 2.35,
    "fade": 0.1,
    "reverse": true
   },
   {
-   "at": 7.25,
+   "at": 0.25,
    "file": "glass-smash",
-   "gain": 0.75,
+   "gain": 0.85,
    "for": 1.3,
    "fade": 0.02,
    "reverse": true
   },
   {
-   "at": 7.35,
+   "at": 0.35,
    "file": "splash",
    "gain": 0.4,
    "for": 1.2,
@@ -122,22 +107,89 @@
    "reverse": true
   },
   {
-   "at": 8.55,
+   "at": 1.55,
    "sound": "clink",
-   "gain": 0.45
+   "gain": 0.5
+  },
+  {
+   "at": 4.82,
+   "file": "glass-smash",
+   "gain": 0.95,
+   "for": 1.6,
+   "fade": 0.9
+  },
+  {
+   "at": 4.83,
+   "file": "glass-water",
+   "gain": 0.5,
+   "for": 1.5,
+   "fade": 0.8
+  },
+  {
+   "at": 4.95,
+   "file": "glass-slow",
+   "gain": 0.45,
+   "for": 1.5,
+   "fade": 0.8
+  },
+  {
+   "at": 4.88,
+   "file": "splash",
+   "gain": 0.4,
+   "for": 1.3,
+   "fade": 0.6
+  },
+  {
+   "at": 7.72,
+   "file": "dial",
+   "gain": 0.65
+  },
+  {
+   "at": 7.8,
+   "sound": "whoosh_reversed",
+   "gain": 0.35
+  },
+  {
+   "at": 8.7,
+   "file": "glass-slow",
+   "gain": 0.45,
+   "for": 1.95,
+   "fade": 0.1,
+   "reverse": true
+  },
+  {
+   "at": 9.35,
+   "file": "glass-smash",
+   "gain": 0.8,
+   "for": 1.3,
+   "fade": 0.02,
+   "reverse": true
+  },
+  {
+   "at": 9.45,
+   "file": "splash",
+   "gain": 0.4,
+   "for": 1.2,
+   "fade": 0.02,
+   "reverse": true
+  },
+  {
+   "at": 10.65,
+   "sound": "clink",
+   "gain": 0.5
   }
  ],
  "ambience": [],
  "music": {
   "style": "drone",
   "key": 41,
-  "start": 1.4,
-  "end": 14.5,
+  "start": 1.6,
+  "end": 15.0,
   "gain": 0.42
  },
  "captions": {
   "tiktok": "What would you undo first? 👇 UNDO, Uninvented No. 001. Fictional concept, 100% CGI.",
-  "instagram": "UNDO. A button for the last five seconds.\n\nOne press, and the glass was never dropped.\n\nUninvented No. 001. A fictional concept made in CGI, not a real product. What would you press it for?",
+  "instagram": "UNDO. A button for the last five seconds.\n\nAccidents happen. Press it, and they un-happen.\n\nUninvented No. 001. A fictional concept made in CGI, not a real product. What would you press it for?",
   "youtube_title": "A button that undoes the last 5 seconds (fictional concept)",
   "youtube": "UNDO takes back the last five seconds. Uninvented No. 001: a fictional product concept, made entirely in CGI."
  },
