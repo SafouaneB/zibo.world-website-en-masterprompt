@@ -581,7 +581,7 @@ def frame(t):
         start = -50 if t < STORM else 0
         come = 1 - smooth(DIAL - .2, DIAL + .75, t) if t < STORM else 0
         go = smooth(TURN1 + .95, STORM + .2, t) if t < STORM else 0
-        m = Matrix.Translation((.55 * come ** 2.5 + .5 * go ** 2.5, .25 * come ** 2.5 + .3 * go ** 2.5, .75 * come + .75 * go))      # straight up and down near the dial @ Matrix.Rotation(math.radians(a - start - 22), 4, 'Z') @ st['hold']
+        m = Matrix.Translation((.55 * come ** 2.5 + .5 * go ** 2.5, .25 * come ** 2.5 + .3 * go ** 2.5, .75 * come + .75 * go)) @ Matrix.Rotation(math.radians(a - start - 22), 4, 'Z') @ st['hold']      # straight up and down near the dial
         for o in st['arm'].parts:
             o.matrix_world = m
     e = lambda x, y, p, q, s, z: mix(mix(x, y, smooth(p, q, t)), z, 0) if s else mix(x, y, (t - p) / (q - p))
