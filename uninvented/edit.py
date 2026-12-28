@@ -126,13 +126,15 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     used, vo = voice.speak(concept['lines'], engine, speed=concept.get('voice_speed', 1.0))
     if vo and vo[-1][0] + len(vo[-1][1]) / sound.SR > concept['seconds']:
         raise RuntimeError('The voice runs past the end of the film; shorten a "vo" line')
-    wav = frames / 'mix.wav'
-    sound.save(wav, sound.mix(concept, vo))
+    raw, wav = frames / 'mix.wav', frames / 'master.wav'
+    sound.save(raw, sound.mix(concept, vo))
+    # Mastered to a file of its own: filtering and AAC-encoding in one pass left a full-scale click in the sound.
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'acompressor=threshold=-24dB:ratio=3:attack=4:release=150:makeup=4,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=-1.5dB:level=false', '-ar', '48000', str(wav)], check=True)
     slug = f"{concept['number']:03d}-{concept['slug']}"
     mp4, tmp = out / f'{slug}.mp4', out / f'.{slug}.part.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(wav),
                           '-vf', ('' if concept.get('look') == 'film' else 'noise=alls=3:allf=t,') + 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '16M', '-bufsize', '32M',
-                          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'acompressor=threshold=-24dB:ratio=3:attack=4:release=150:makeup=4,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=-1.5dB:level=false', '-ar', '48000',
+                          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-ar', '48000',
                           '-c:a', 'aac', '-b:a', '192k', '-t', str(concept['seconds']), '-movflags', '+faststart', str(tmp)], stdin=subprocess.PIPE)
     try:
         for i in range(n):

@@ -9,10 +9,10 @@
   "no black gaps": true,
   "under 100 MB": true
  },
- "seconds": 13.0,
- "mb": 6.6,
- "lufs": -14.0,
- "peak_db": -1.1,
+ "seconds": 16.5,
+ "mb": 34.5,
+ "lufs": -14.2,
+ "peak_db": -2.0,
  "voice": "kokoro",
  "file": "002-rainjar.mp4"
 }
