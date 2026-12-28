@@ -9,10 +9,10 @@
   "no black gaps": true,
   "under 100 MB": true
  },
- "seconds": 13.0,
- "mb": 4.5,
- "lufs": -13.7,
- "peak_db": -1.5,
+ "seconds": 14.5,
+ "mb": 29.9,
+ "lufs": -14.5,
+ "peak_db": -1.2,
  "voice": "kokoro",
  "file": "001-undo.mp4"
 }
