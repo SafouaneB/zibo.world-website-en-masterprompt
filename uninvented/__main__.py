@@ -1,15 +1,18 @@
-"""python -m uninvented audit | render <slug> | package <slug> | make <slug> | dashboard | export | backup | restore <file>"""
+"""python -m uninvented audit | render <slug> | package <slug> | make <slug> | brand | dashboard | export | backup | restore <file>"""
 import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
-from . import store
+from . import brand, store
 from .budget import BudgetError, require_free
 
 
 def render(slug, scale=None):
     db, c = store.connect(), store.concept(slug)
+    miss = brand.gaps(brand.plan(c))
+    if miss and not c.get('predates_standard'):
+        raise RuntimeError(f'{slug} does not meet BRAND.md yet: {"; ".join(miss)}')
     require_free('blender', db, f'render {slug}')
     store.set_video(db, slug, 'rendering')
     out = store.DATA / 'frames' / slug
@@ -40,11 +43,12 @@ def main():
     p = argparse.ArgumentParser(prog='python -m uninvented', description=__doc__)
     s = p.add_subparsers(dest='cmd', required=True)
     s.add_parser('audit')
+    s.add_parser('brand')
     for n in ('render', 'package', 'make'):
         q = s.add_parser(n)
         q.add_argument('slug')
         if n != 'package':
-            q.add_argument('--scale', type=int, help='render size in percent of 1080x1920 (default 60)')
+            q.add_argument('--scale', type=int, help='render size in percent of 1080x1920 (default 100; anything smaller is a draft and fails the brand check)')
         if n != 'render':
             q.add_argument('--voice', default='auto', choices=['auto', 'kokoro', 'flite', 'none'])
     s.add_parser('dashboard').add_argument('--port', type=int, default=8420)
@@ -56,6 +60,12 @@ def main():
         from .audit import audit
         for name, ok, note in audit():
             print(f"{'yes' if ok else 'no ':3}  {name:26}{note}")
+    if a.cmd == 'brand':
+        for c in store.concepts():
+            f = store.OUT / c['slug'] / 'report.json'
+            rules = (json.loads(f.read_text()).get('brand', {}) if f.exists() else {}) | brand.plan(c)
+            miss = brand.gaps(rules) + ([] if brand.NATIVE in rules else [brand.NATIVE + ' (not measured yet)'])
+            print(f"No. {c['number']:03d} {c['name']}: " + ('meets the standard' if not miss else 'missing: ' + '; '.join(miss)))
     if a.cmd in ('render', 'make'):
         render(a.slug, a.scale)
     if a.cmd in ('package', 'make'):

@@ -1,5 +1,5 @@
 """Shared Blender basics: lens, lights, lathe and shape helpers, frame renderer."""
-import math, os, sys, time
+import math, os, struct, sys, time
 import bpy, bmesh
 from mathutils import Matrix, Vector
 
@@ -115,7 +115,7 @@ def area(name, loc, tgt, size, power, col=(1, 1, 1)):
     return o
 
 
-def studio(backdrop, spp=8, scale=60):
+def studio(backdrop, spp=8, scale=100):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
@@ -168,12 +168,22 @@ def aim(loc, tgt, lens=50, fstop=0):
 
 
 def run(build, frame, seconds, spp=8):
-    """argv: <out dir> [--only f,f,..] [--scale pct] [--spp n]. Skips finished frames, so a stopped render resumes."""
+    """argv: <out dir> [--only f,f,..] [--scale pct] [--spp n]. Skips finished frames, so a stopped render resumes.
+    Films are rendered at full size (BRAND.md); a smaller --scale is for drafts in a folder of their own."""
     a = sys.argv[1:]
     out = a[0]
     opt = {a[i][2:]: a[i + 1] for i in range(1, len(a) - 1, 2)}
     os.makedirs(out, exist_ok=True)
-    build(int(opt.get('spp', spp)), int(opt.get('scale', 60)))
+    scale = int(opt.get('scale', 100))
+    size = (W * scale // 100, H * scale // 100)
+    if 'only' not in opt:
+        for name in sorted(os.listdir(out)):
+            if name[0].isdigit() and name.endswith('.png'):
+                with open(os.path.join(out, name), 'rb') as f:
+                    got = struct.unpack('>II', f.read(24)[16:])
+                if got != size:
+                    sys.exit(f'{out} holds frames of {got[0]}x{got[1]}, not {size[0]}x{size[1]}. Move or delete them first.')
+    build(int(opt.get('spp', spp)), scale)
     n = round(seconds * FPS)
     for f in ([int(x) for x in opt['only'].split(',')] if 'only' in opt else range(n)):
         p = os.path.join(out, f'{f:05d}.png')

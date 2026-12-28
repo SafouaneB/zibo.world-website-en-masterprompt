@@ -23,10 +23,10 @@ python -m uninvented make undo    # render, edit, check. Stop any time; run it a
 python -m uninvented package undo # only redo type, sound and export (about a minute)
 ```
 
-Expect about 1 to 3 hours per film on 4 processor cores.
+Expect about 3 to 6 hours per film on 4 processor cores.
 `uninvented/out/<slug>/` then holds the video (1080x1920), cover, subtitles, and a caption for each platform.
 
-Frames are rendered at 60% size and enlarged; the type is drawn at full size. `make undo --scale 100` renders at full size and takes about three times as long. Delete `uninvented/data/frames/undo` first when you change the size or the scene.
+Frames are rendered at full size. For a quick draft, render to another folder at `--scale 40`. Delete `uninvented/data/frames/undo` first when you change the scene.
 
 ## Post
 
@@ -35,9 +35,14 @@ Uploading is manual, because that is the dependable free route: open the dashboa
 
 The films show fictional products and look real. "Fictional concept. Not a real product." stays on screen throughout and the captions repeat it; keep both, and switch on the platform's label for AI or altered content if its rules ask for it.
 
+## Brand standard
+
+[BRAND.md](BRAND.md) is the permanent standard. `python -m uninvented brand` shows where each film stands. New films cannot be rendered until their plan meets it.
+UNDO and Rain Jar were made before it. They are marked `predates_standard`, so they stay usable, but their gaps are still listed.
+
 ## Add a product
 
-1. Copy a file in `concepts/` and change the text, timing, sounds and captions.
+1. Copy a file in `concepts/` and change the text, timing, shots, sounds and captions. Remove `predates_standard`.
 2. Add `scenes/<slug>.py` with `SECONDS`, `build()` and `frame(t)`. `scenes/film.py` has the photographic studio: lighting, lenses, glass, metal, stone, particles and the gloved hand. `scenes/liquid.py` simulates water.
    In the concept, `"look": "film"` gives the lens bloom, grain and quiet type, and needs a `"disclosure"` line.
 3. Try single frames: `python uninvented/scenes/<slug>.py /tmp/test --only 0,60,200`
@@ -45,7 +50,7 @@ The films show fictional products and look real. "Fictional concept. Not a real 
 
 ## Limits
 
-Without a graphics card, frames are rendered at 648x1152 and enlarged. The hand wears a glove because the free model has no fingernails or skin detail. Everything is CGI; there is no filmed footage in it.
+Without a graphics card, full-size rendering is slow. The hand wears a glove because the free model has no fingernails or skin detail. Everything is CGI; there is no filmed footage in it.
 Third-party assets are all CC0 and listed in `assets/CREDITS.md`.
 
 ## Voice

@@ -8,6 +8,18 @@
  "look": "film",
  "disclosure": "Fictional concept. Not a real product.",
  "voice_speed": 0.9,
+ "predates_standard": true,
+ "reveal": 0,
+ "shots": [
+  {"at": 0, "kind": "macro", "place": "studio"},
+  {"at": 1.6, "kind": "product", "place": "studio"},
+  {"at": 4.0, "kind": "macro", "place": "studio", "human": true},
+  {"at": 6.5, "kind": "product", "place": "studio"},
+  {"at": 8.8, "kind": "macro", "place": "studio"},
+  {"at": 10.8, "kind": "macro", "place": "studio", "human": true},
+  {"at": 12.0, "kind": "macro", "place": "studio"},
+  {"at": 14.0, "kind": "product", "place": "studio"}
+ ],
  "lines": [
   {
    "at": 1.85,

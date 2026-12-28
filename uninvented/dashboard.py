@@ -77,6 +77,9 @@ def video_html(db, c):
     if rep and done:
         bad = [k for k, ok in rep['tests'].items() if not ok]
         out += f'<p class="{"bad" if bad else "ok"}">{"Failed: " + e(", ".join(bad)) if bad else "Passed all " + str(len(rep["tests"])) + " upload checks"} <span class="m">· {rep["seconds"]:g} s · {rep["mb"]} MB · {rep["lufs"]} LUFS · voice: {e(rep["voice"])}</span></p>'
+    if rep and done and 'brand' in rep:
+        miss = [k for k, ok in rep['brand'].items() if not ok]
+        out += f'<p class="{"m" if miss else "ok"}">{"Brand standard, missing: " + e("; ".join(miss)) if miss else "Meets the brand standard"}</p>'
     if v['status'] == 'failed':
         out += '<p class="bad">The last run stopped. Finished frames are kept; press the button to continue.</p>'
     out += '<div class="row">'

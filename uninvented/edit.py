@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-from . import sound, voice
+from . import brand, sound, voice
 
 ROOT = Path(__file__).parent
 FPS, W, H = 24, 1080, 1920
@@ -123,6 +123,7 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     missing = [i for i in range(n) if not (frames / f'{i:05d}.png').exists()]
     if missing:
         raise RuntimeError(f'{len(missing)} of {n} frames are not rendered yet')
+    is_native = brand.native([frames / f'{i:05d}.png' for i in range(n)])
     used, vo = voice.speak(concept['lines'], engine, speed=concept.get('voice_speed', 1.0))
     if vo and vo[-1][0] + len(vo[-1][1]) / sound.SR > concept['seconds']:
         raise RuntimeError('The voice runs past the end of the film; shorten a "vo" line')
@@ -151,7 +152,10 @@ def package(concept, frames, out, engine='auto', cover_at=None):
     for k in ('tiktok', 'instagram', 'youtube'):
         head = concept['captions']['youtube_title'] + '\n\n' if k == 'youtube' else ''
         (out / f'{slug}-{k}.txt').write_text(head + caption(concept, k) + '\n')
-    return {**check(mp4, concept), 'voice': used, 'file': str(mp4)}
+    rep = check(mp4, concept)
+    rep['brand'] = {**brand.plan(concept), brand.NATIVE: is_native}
+    rep['ok'] = rep['ok'] and (not brand.gaps(rep['brand']) or bool(concept.get('predates_standard')))
+    return {**rep, 'voice': used, 'file': str(mp4)}
 
 
 def check(mp4, concept):

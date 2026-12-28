@@ -9,7 +9,9 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 import numpy as np
-from . import dashboard, edit, sound, store, voice
+from PIL import Image
+from . import __main__ as cli
+from . import brand, dashboard, edit, sound, store, voice
 from .budget import BudgetError, require_free
 
 
@@ -54,6 +56,34 @@ class Studio(unittest.TestCase):
                 self.assertLessEqual(len(edit.caption(c, 'instagram')), 2200)
                 src = (store.ROOT / 'scenes' / f"{c['slug']}.py").read_text()
                 self.assertIn(f"SECONDS = {c['seconds']}", src)
+
+    def test_brand_standard(self):
+        good = {**store.concept('rainjar'), 'reveal': .5, 'shots': [
+            {'at': 0, 'kind': 'macro', 'place': 'kitchen', 'human': True}, {'at': 5, 'kind': 'everyday', 'place': 'kitchen'}, {'at': 12, 'kind': 'product', 'place': 'studio'}]}
+        self.assertEqual(brand.gaps(brand.plan(good)), [])
+        k = [{'at': i * 5, 'kind': 'macro', 'place': 'studio'} for i in range(3)]
+        self.assertEqual(brand.gaps(brand.plan({**good, 'reveal': 6, 'seconds': 30, 'shots': k, 'disclosure': ''})), [
+            'impossible function within 2 s', 'human interaction', 'macro and everyday shots', 'no three alike in a row', 'studio at most half the film', 'fictional disclosure', '12 to 20 seconds'])
+        for c in store.concepts():   # only the first two films may fall short
+            self.assertTrue(not brand.gaps(brand.plan(c)) or c.get('predates_standard') and c['number'] <= 2, c['slug'])
+
+    def test_new_film_below_standard_is_not_rendered(self):
+        bad = {**store.concept('undo')}
+        del bad['predates_standard']
+        with mock.patch.object(store, 'concept', return_value=bad), mock.patch.object(cli.subprocess, 'run') as run:
+            with self.assertRaisesRegex(RuntimeError, 'BRAND.md'):
+                cli.render('undo')
+            run.assert_not_called()
+
+    def test_native_frames(self):
+        d, p = Path(self.tmp.name), []
+        for i, size in enumerate([(1080, 1920), (1080, 1920), (648, 1152)]):
+            p.append(d / f'{i}.png')
+            Image.new('RGB', size).save(p[-1])
+        self.assertTrue(brand.native(p[:2]))
+        self.assertFalse(brand.native(p[2:]))
+        with self.assertRaises(RuntimeError):
+            brand.native(p)
 
     def test_sound_has_exact_length_and_never_clips(self):
         c = store.concept('undo')
