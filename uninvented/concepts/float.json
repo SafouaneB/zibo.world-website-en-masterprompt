@@ -1,0 +1,206 @@
+{
+ "slug": "float",
+ "number": 4,
+ "name": "FLOAT",
+ "tagline": "A dial that turns gravity off.",
+ "seconds": 15.6,
+ "accent": "#e0b36a",
+ "look": "film",
+ "disclosure": "Fictional concept. Not a real product.",
+ "voice_speed": 0.9,
+ "reveal": 1.2,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "macro",
+   "place": "cafe by the garden",
+   "human": true
+  },
+  {
+   "at": 2.4,
+   "kind": "everyday",
+   "place": "cafe by the garden"
+  },
+  {
+   "at": 4.8,
+   "kind": "macro",
+   "place": "cafe by the garden"
+  },
+  {
+   "at": 7.3,
+   "kind": "everyday",
+   "place": "cafe by the garden",
+   "human": true
+  },
+  {
+   "at": 9.5,
+   "kind": "macro",
+   "place": "cafe by the garden",
+   "human": true
+  },
+  {
+   "at": 11.2,
+   "kind": "everyday",
+   "place": "cafe by the garden"
+  }
+ ],
+ "lines": [
+  {
+   "at": 2.55,
+   "to": 4.65,
+   "text": "Turn it. Gravity lets go.",
+   "vo": "Turn it. Gravity lets go.",
+   "vo_at": 2.5
+  },
+  {
+   "at": 5.0,
+   "to": 7.1,
+   "text": "Coffee, without the cup.",
+   "vo": "Coffee, without the cup.",
+   "vo_at": 5.0
+  },
+  {
+   "at": 7.5,
+   "to": 9.3,
+   "text": "Go on. Touch it.",
+   "vo": "Go on. Touch it.",
+   "vo_at": 7.45
+  },
+  {
+   "at": 9.7,
+   "to": 11.1,
+   "text": "Now, gently, back.",
+   "vo": "Now, gently, back.",
+   "vo_at": 9.65
+  },
+  {
+   "at": 12.5,
+   "to": 15.6,
+   "title": true,
+   "text": "Float",
+   "sub": "Uninvented No. 004",
+   "vo": "Float. A concept.",
+   "vo_at": 13.45
+  }
+ ],
+ "events": [
+  {
+   "at": 0.3,
+   "file": "dial",
+   "gain": 0.55,
+   "for": 1.0
+  },
+  {
+   "at": 0.85,
+   "sound": "shimmer",
+   "gain": 0.3
+  },
+  {
+   "at": 1.1,
+   "sound": "whoosh",
+   "gain": 0.22
+  },
+  {
+   "at": 5.95,
+   "file": "splash",
+   "gain": 0.1,
+   "for": 0.6
+  },
+  {
+   "at": 8.12,
+   "file": "splash",
+   "gain": 0.07,
+   "for": 0.5
+  },
+  {
+   "at": 9.75,
+   "file": "dial",
+   "gain": 0.55,
+   "for": 1.1
+  },
+  {
+   "at": 12.22,
+   "sound": "clink",
+   "gain": 0.16
+  },
+  {
+   "at": 12.4,
+   "sound": "clink",
+   "gain": 0.09
+  },
+  {
+   "at": 13.05,
+   "file": "splash",
+   "gain": 0.16,
+   "for": 0.9
+  }
+ ],
+ "ambience": [
+  {
+   "file": "birds",
+   "from_hz": 1600,
+   "to_hz": 12000,
+   "points": [
+    [
+     0,
+     0.24
+    ],
+    [
+     1.0,
+     0.2
+    ],
+    [
+     2.2,
+     0.07
+    ],
+    [
+     10.2,
+     0.07
+    ],
+    [
+     12.6,
+     0.24
+    ],
+    [
+     15.6,
+     0.24
+    ]
+   ]
+  },
+  {
+   "file": "wind",
+   "from_hz": 40,
+   "to_hz": 700,
+   "points": [
+    [
+     0,
+     0.06
+    ],
+    [
+     15.6,
+     0.06
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "drone",
+  "key": 45,
+  "start": 0.8,
+  "end": 15.4,
+  "gain": 0.42
+ },
+ "captions": {
+  "tiktok": "Turn the dial and gravity lets go. ☕ What would you float first? FLOAT, Uninvented No. 004. Fictional concept, 100% CGI.",
+  "instagram": "FLOAT. A dial that turns gravity off.\n\nCoffee, without the cup. Then one gentle turn, and breakfast comes back down.\n\nUninvented No. 004. A fictional concept made in CGI, not a real product. What would you float first?",
+  "youtube_title": "A dial that turns gravity off (fictional concept)",
+  "youtube": "One turn and the coffee leaves its cup; one turn back and everything lands where it was. FLOAT, Uninvented No. 004: a fictional product concept, made entirely in CGI."
+ },
+ "hashtags": [
+  "uninvented",
+  "productdesign",
+  "cgi",
+  "blender3d",
+  "coffee"
+ ]
+}
