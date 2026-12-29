@@ -6,6 +6,7 @@ Everything here is CC0 (public domain): free for commercial use, no attribution 
 | --- | --- |
 | `arm.npz` | Right hand and forearm cut from the MakeHuman base mesh (CC0), as shipped in `anny` 0.6.2 (PyPI) |
 | `hdri/kitchen_6e97c99a.exr`, `hdri/kitchen_2e5a5d3a.exr` | Room panoramas by Esparza Rudy, dataset `leodriesch/open-hdri-1k` (Hugging Face), CC0 |
+| `hdri/urban_street_04.exr` | Poly Haven `urban_street_04`, via dataset `leodriesch/open-hdri-1k` (Hugging Face), CC0 |
 | `tex/grain.jpg` | Poly Haven `american_walnut_veneer`, CC0; made greyscale and 4k |
 | `tex/linen.jpg` | Poly Haven `rough_linen`, CC0; made greyscale |
 | `sound/thunder-crack.ogg` | Freesound 328391, davidhrivnak, CC0 |
@@ -20,5 +21,8 @@ Everything here is CC0 (public domain): free for commercial use, no attribution 
 | `sound/glass-water.ogg` | Freesound 272489, Ferguido, CC0 |
 | `sound/glass-slow.ogg` | Freesound 349905, benjaminharveydesign, CC0 |
 | `sound/splash.ogg` | Freesound 398038, swordofkings128, CC0 |
+| `sound/birds.ogg` | Freesound 98450, williew705, CC0; low rumble filtered out |
+| `sound/steam.ogg` | Freesound 21066, elonen, CC0; excerpt |
+| `sound/chirp.ogg` | Freesound 164483, Adam_N, CC0; excerpt |
 
 The sounds were taken from the FSD50K dataset, which records each clip's licence.

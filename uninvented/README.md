@@ -38,7 +38,7 @@ The films show fictional products and look real. "Fictional concept. Not a real 
 ## Brand standard
 
 [BRAND.md](BRAND.md) is the permanent standard. `python -m uninvented brand` shows where each film stands. New films cannot be rendered until their plan meets it.
-UNDO and Rain Jar were both remade to meet it.
+Every film here is made to meet it.
 
 ## Add a product
 

@@ -1,0 +1,230 @@
+{
+ "slug": "pocketsun",
+ "number": 3,
+ "name": "POCKET SUN",
+ "tagline": "Morning, in your pocket.",
+ "seconds": 15.5,
+ "accent": "#f2a64a",
+ "look": "film",
+ "disclosure": "Fictional concept. Not a real product.",
+ "voice_speed": 0.9,
+ "reveal": 0.9,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "macro",
+   "place": "wet street at dawn",
+   "human": true
+  },
+  {
+   "at": 2.2,
+   "kind": "everyday",
+   "place": "wet street at dawn",
+   "human": true
+  },
+  {
+   "at": 4.8,
+   "kind": "macro",
+   "place": "wet street at dawn"
+  },
+  {
+   "at": 6.8,
+   "kind": "product",
+   "place": "wet street at dawn"
+  },
+  {
+   "at": 9.0,
+   "kind": "macro",
+   "place": "wet street at dawn"
+  },
+  {
+   "at": 11.2,
+   "kind": "everyday",
+   "place": "wet street at dawn",
+   "human": true
+  }
+ ],
+ "lines": [
+  {
+   "at": 2.35,
+   "to": 4.65,
+   "text": "Open your hand. It's morning.",
+   "vo": "Open your hand. It's morning.",
+   "vo_at": 2.3
+  },
+  {
+   "at": 5.0,
+   "to": 6.65,
+   "text": "One small sun.",
+   "vo": "One small sun.",
+   "vo_at": 5.0
+  },
+  {
+   "at": 7.0,
+   "to": 8.8,
+   "text": "It dries the rain.",
+   "vo": "It dries the rain.",
+   "vo_at": 6.95
+  },
+  {
+   "at": 9.2,
+   "to": 11.0,
+   "text": "It wakes the flowers.",
+   "vo": "It wakes the flowers.",
+   "vo_at": 9.2
+  },
+  {
+   "at": 11.5,
+   "to": 15.5,
+   "title": true,
+   "text": "Pocket Sun",
+   "sub": "Uninvented No. 003",
+   "vo": "Pocket Sun. A concept.",
+   "vo_at": 11.6
+  }
+ ],
+ "events": [
+  {
+   "at": 0.5,
+   "sound": "whoosh",
+   "gain": 0.28
+  },
+  {
+   "at": 0.75,
+   "sound": "shimmer",
+   "gain": 0.3
+  },
+  {
+   "at": 6.8,
+   "file": "steam",
+   "gain": 0.32,
+   "for": 3.2,
+   "fade": 1.8
+  },
+  {
+   "at": 9.75,
+   "file": "chirp",
+   "gain": 0.4
+  },
+  {
+   "at": 13.75,
+   "sound": "whoosh",
+   "gain": 0.24
+  }
+ ],
+ "ambience": [
+  {
+   "file": "rain-open",
+   "from_hz": 60,
+   "to_hz": 12000,
+   "points": [
+    [
+     0,
+     0.62
+    ],
+    [
+     1.2,
+     0.55
+    ],
+    [
+     2.4,
+     0.45
+    ],
+    [
+     4.2,
+     0
+    ],
+    [
+     13.9,
+     0
+    ],
+    [
+     14.7,
+     0.55
+    ],
+    [
+     15.5,
+     0.62
+    ]
+   ]
+  },
+  {
+   "file": "birds",
+   "from_hz": 1600,
+   "to_hz": 14000,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     2.6,
+     0
+    ],
+    [
+     4.6,
+     0.3
+    ],
+    [
+     6.6,
+     0.18
+    ],
+    [
+     9,
+     0.34
+    ],
+    [
+     13.7,
+     0.34
+    ],
+    [
+     14.5,
+     0
+    ]
+   ]
+  },
+  {
+   "file": "wind",
+   "from_hz": 40,
+   "to_hz": 900,
+   "points": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.05
+    ],
+    [
+     13.8,
+     0.05
+    ],
+    [
+     15.4,
+     0.12
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "drone",
+  "key": 43,
+  "start": 0.6,
+  "end": 15.3,
+  "gain": 0.4
+ },
+ "captions": {
+  "tiktok": "Open your hand and it's morning. ☀️ Where would you take it? POCKET SUN, Uninvented No. 003. Fictional concept, 100% CGI.",
+  "instagram": "POCKET SUN. Morning, in your pocket.\n\nIt dries the rain. It wakes the flowers. Close your hand and the night comes back.\n\nUninvented No. 003. A fictional concept made in CGI, not a real product. Who would you give it to?",
+  "youtube_title": "A sun you can carry in your pocket (fictional concept)",
+  "youtube": "Open your hand and the street gets its morning; close it and night returns. POCKET SUN, Uninvented No. 003: a fictional product concept, made entirely in CGI."
+ },
+ "hashtags": [
+  "uninvented",
+  "productdesign",
+  "cgi",
+  "blender3d",
+  "conceptdesign"
+ ]
+}
