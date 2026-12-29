@@ -13,6 +13,19 @@
  "mb": 34.5,
  "lufs": -14.2,
  "peak_db": -2.0,
+ "brand": {
+  "photorealistic film look": true,
+  "impossible function within 2 s": true,
+  "human interaction": true,
+  "macro and everyday shots": true,
+  "no three alike in a row": true,
+  "studio at most half the film": true,
+  "short lines, one title": true,
+  "fictional disclosure": true,
+  "12 to 20 seconds": true,
+  "closing shot of 2 s or more": true,
+  "native 1080x1920 frames": true
+ },
  "voice": "kokoro",
  "file": "002-rainjar.mp4"
 }

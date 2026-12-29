@@ -41,5 +41,6 @@ Watch the finished file in full, then look at stills of every shot at full size.
 - Does the ending resolve the first shot?
 - Is it set somewhere, and framed in a way, that the previous film was not?
 - Flicker, popping, clipped type, sound that arrives late?
+- Does anything flash? Never more than three times in one second: it can trigger seizures.
 
 If something fails, fix it or hold the film back.
