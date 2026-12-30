@@ -505,6 +505,7 @@ def frame(t):
         st[q].set(t)
     for q in st['sugar']:
         q.set(t)
+        q.o.hide_render = TOUCH <= t < BACK    # the hand needs their place
     crumbs(t)
     zc, off = set_coffee(t)
     milk(t)
