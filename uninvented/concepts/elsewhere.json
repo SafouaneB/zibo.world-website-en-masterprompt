@@ -1,0 +1,268 @@
+{
+ "slug": "elsewhere",
+ "number": 5,
+ "name": "ELSEWHERE",
+ "tagline": "A ring with another place inside it.",
+ "seconds": 16.0,
+ "accent": "#e8b27a",
+ "look": "film",
+ "disclosure": "Fictional concept. Not a real product.",
+ "voice_speed": 0.9,
+ "reveal": 0.8,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "macro",
+   "place": "home office in winter",
+   "human": true
+  },
+  {
+   "at": 2.5,
+   "kind": "everyday",
+   "place": "home office in winter"
+  },
+  {
+   "at": 4.9,
+   "kind": "macro",
+   "place": "home office in winter"
+  },
+  {
+   "at": 7.2,
+   "kind": "everyday",
+   "place": "home office in winter",
+   "human": true
+  },
+  {
+   "at": 10.0,
+   "kind": "macro",
+   "place": "home office in winter",
+   "human": true
+  },
+  {
+   "at": 12.0,
+   "kind": "everyday",
+   "place": "home office in winter"
+  }
+ ],
+ "lines": [
+  {
+   "at": 2.65,
+   "to": 4.7,
+   "text": "Winter, on this side.",
+   "vo": "Winter, on this side.",
+   "vo_at": 2.65
+  },
+  {
+   "at": 5.05,
+   "to": 7.0,
+   "text": "Summer, on that one.",
+   "vo": "Summer, on that one.",
+   "vo_at": 5.05
+  },
+  {
+   "at": 7.5,
+   "to": 9.6,
+   "text": "Reach right in.",
+   "vo": "Reach right in.",
+   "vo_at": 7.5
+  },
+  {
+   "at": 10.2,
+   "to": 11.85,
+   "text": "Bring something back.",
+   "vo": "Bring something back.",
+   "vo_at": 10.2
+  },
+  {
+   "at": 13.5,
+   "to": 16.0,
+   "title": true,
+   "text": "Elsewhere",
+   "sub": "Uninvented No. 005",
+   "vo": "Elsewhere. A concept.",
+   "vo_at": 13.8
+  }
+ ],
+ "events": [
+  {
+   "at": 0.34,
+   "sound": "click",
+   "gain": 0.22
+  },
+  {
+   "at": 0.45,
+   "sound": "shimmer",
+   "gain": 0.28
+  },
+  {
+   "at": 0.6,
+   "sound": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": 10.62,
+   "sound": "clink",
+   "gain": 0.05
+  },
+  {
+   "at": 12.7,
+   "sound": "whoosh",
+   "gain": 0.18
+  }
+ ],
+ "ambience": [
+  {
+   "file": "wind",
+   "from_hz": 40,
+   "to_hz": 900,
+   "points": [
+    [
+     0,
+     0.16
+    ],
+    [
+     0.6,
+     0.12
+    ],
+    [
+     1.6,
+     0.04
+    ],
+    [
+     12.6,
+     0.04
+    ],
+    [
+     13.6,
+     0.16
+    ],
+    [
+     16,
+     0.16
+    ]
+   ]
+  },
+  {
+   "file": "sea",
+   "from_hz": 60,
+   "to_hz": 12000,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     0
+    ],
+    [
+     1.3,
+     0.5
+    ],
+    [
+     2.4,
+     0.5
+    ],
+    [
+     2.7,
+     0.32
+    ],
+    [
+     4.9,
+     0.38
+    ],
+    [
+     7.2,
+     0.42
+    ],
+    [
+     8.6,
+     0.5
+    ],
+    [
+     10.0,
+     0.32
+    ],
+    [
+     12.5,
+     0.36
+    ],
+    [
+     13.5,
+     0
+    ],
+    [
+     16,
+     0
+    ]
+   ]
+  },
+  {
+   "file": "steam",
+   "from_hz": 3200,
+   "to_hz": 13000,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     1.9,
+     0
+    ],
+    [
+     2.6,
+     0.02
+    ],
+    [
+     4.8,
+     0.02
+    ],
+    [
+     5.0,
+     0.09
+    ],
+    [
+     7.1,
+     0.09
+    ],
+    [
+     7.3,
+     0.03
+    ],
+    [
+     12.0,
+     0.03
+    ],
+    [
+     13.0,
+     0
+    ],
+    [
+     16,
+     0
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "drone",
+  "key": 48,
+  "start": 0.6,
+  "end": 15.8,
+  "gain": 0.38
+ },
+ "captions": {
+  "tiktok": "Winter on this side, summer on that one. 🐚 Where would your ring open? ELSEWHERE, Uninvented No. 005. Fictional concept, 100% CGI.",
+  "instagram": "ELSEWHERE. A ring with another place inside it.\n\nSnow outside the window. A warm beach on your desk. Reach right in, and bring something back.\n\nUninvented No. 005. A fictional concept made in CGI, not a real product. Where would yours open?",
+  "youtube_title": "A ring with a beach inside it (fictional concept)",
+  "youtube": "One touch and the ring on your desk opens onto a summer beach. Reach in and keep the shell. ELSEWHERE, Uninvented No. 005: a fictional product concept, made entirely in CGI."
+ },
+ "hashtags": [
+  "uninvented",
+  "productdesign",
+  "cgi",
+  "blender3d",
+  "beach"
+ ]
+}
