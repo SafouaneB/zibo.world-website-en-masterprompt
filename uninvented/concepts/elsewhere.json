@@ -9,6 +9,7 @@
  "disclosure": "Fictional concept. Not a real product.",
  "voice_speed": 0.9,
  "reveal": 0.8,
+ "cover_at": 4.5,
  "shots": [
   {
    "at": 0,
@@ -79,6 +80,7 @@
    "title": true,
    "text": "Elsewhere",
    "sub": "Uninvented No. 005",
+   "set": [812, 138, 914, 573],
    "vo": "Elsewhere. A concept.",
    "vo_at": 13.8
   }

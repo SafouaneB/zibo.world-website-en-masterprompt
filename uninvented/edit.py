@@ -72,22 +72,23 @@ def grade(img, i):
     return Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype('u1')).convert('RGBA')
 
 
-def film_type(img, concept, t):
+def film_type(img, concept, t, cover=False):
     """Quiet, centred type with a soft shadow, and the disclosure on every frame."""
     layer, shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)), Image.new('L', (W, H), 0)
     d, s = ImageDraw.Draw(layer), ImageDraw.Draw(shade)
 
-    def put(text, y, size, face, a):
+    def put(text, y, size, face, a, x=W / 2):
         f = font(face, size)
-        d.text((W / 2, y), text, font=f, fill=(255, 255, 255, int(255 * a)), anchor='mm')
-        s.text((W / 2, y), text, font=f, fill=int(255 * a), anchor='mm', stroke_width=5)
+        d.text((x, y), text, font=f, fill=(255, 255, 255, int(255 * a)), anchor='mm')
+        s.text((x, y), text, font=f, fill=int(255 * a), anchor='mm', stroke_width=5)
     put(concept['disclosure'], 205, 32, 'HankenGrotesk-Medium', .86)
     for l in concept['lines']:
         if l['at'] <= t < l['to']:
             a = min(ease((t - l['at']) / .7), min(1, (l['to'] - t) / .3)) if l['to'] < concept['seconds'] else ease((t - l['at']) / .7)
             if l.get('title'):
-                put(l['text'], 330, 138, 'HankenGrotesk-Light', a)
-                put(l['sub'], 432, 40, 'HankenGrotesk-Medium', a)
+                y, size, sub, x = (330, 138, 432, W / 2) if cover else l.get('set', (330, 138, 432, W / 2))      # some films set the title elsewhere in the closing shot
+                put(l['text'], y, size, 'HankenGrotesk-Light', a, x)
+                put(l['sub'], sub, 40, 'HankenGrotesk-Medium', a, x)
             else:
                 put(l['text'], 320, 74, 'HankenGrotesk-Light', a)
     k = shade.resize((W // 2, H // 2)).filter(ImageFilter.GaussianBlur(9)).resize((W, H)).point(lambda v: int(min(255, v * 1.5) * .62))
@@ -95,11 +96,13 @@ def film_type(img, concept, t):
     return Image.alpha_composite(img, layer)
 
 
-def frame_image(concept, frames, i):
+def frame_image(concept, frames, i, type_at=None):
+    """Finished frame i; type_at borrows the type of another moment, for a cover with the title on it."""
+    t = i / FPS if type_at is None else type_at
     img = Image.open(frames / f'{i:05d}.png').convert('RGBA').resize((W, H), Image.LANCZOS)
     if concept.get('look') == 'film':
-        return film_type(grade(img, i), concept, i / FPS).convert('RGB')
-    return overlay(img, concept, i / FPS).convert('RGB')
+        return film_type(grade(img, i), concept, t, type_at is not None).convert('RGB')
+    return overlay(img, concept, t).convert('RGB')
 
 
 def srt(concept):
@@ -147,7 +150,8 @@ def package(concept, frames, out, engine='auto', cover_at=None):
         raise RuntimeError(f'ffmpeg failed with code {code}')
     tmp.replace(mp4)
     title = next(l for l in concept['lines'] if l.get('title'))
-    frame_image(concept, frames, round((cover_at or (title['at'] + title['to']) / 2) * FPS)).save(out / f'{slug}-cover.jpg', quality=93)
+    middle = (title['at'] + title['to']) / 2
+    frame_image(concept, frames, round((cover_at or concept.get('cover_at') or middle) * FPS), middle).save(out / f'{slug}-cover.jpg', quality=93)
     (out / f'{slug}.srt').write_text(srt(concept))
     for k in ('tiktok', 'instagram', 'youtube'):
         head = concept['captions']['youtube_title'] + '\n\n' if k == 'youtube' else ''
