@@ -619,7 +619,9 @@ def plant():
     M = N * 5
     T.PT = np.repeat(T.FW, 5) + r.uniform(0, .5, M)
     T.PV = r.uniform(4.6, 7.0, M)
-    T.PK = (r.random(M) < .40) | np.repeat(T.FH, 5)          # the rest is lost to sight among the leaves
+    keep = r.random(M)
+    T.PK = (keep < .40) | np.repeat(T.FH, 5)                # the rest is lost to sight among the leaves
+    T.PC = (keep < .16) | np.repeat(T.FH, 5)                # fewer while they are in the air: calmer to watch
     T.PX = r.normal(0, 1, (M, 3))
     T.PQ = r.uniform(0, 6.28, (M, 3))
     print('branches', B, 'leaves', len(out), 'flowers', N, flush=True)
@@ -750,7 +752,7 @@ def grow(t):
     Rt = Rk @ spin(tum * (2.2 + T.PX[:, 0]) * air, 0) @ spin(tum * (3.0 + T.PX[:, 1]) * air, 1)
     flat = spin(T.PQ[:, 2], 2) @ spin(.16 * T.PX[:, 2], 0) @ spin(.14 * T.PX[:, 1], 1)
     Rt = np.where(down[:, None, None], flat, Rt)
-    loose = (t >= np.repeat(T.FW, 5)) & T.PK
+    loose = (t >= np.repeat(T.FW, 5)) & (T.PC if FALL <= t < END else T.PK)
     T.petals.set(p, Rt, S0 * loose, 0 * dt)
 
 
