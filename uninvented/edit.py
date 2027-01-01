@@ -109,7 +109,7 @@ def srt(concept):
     ts = lambda s: f'{int(s // 3600):02}:{int(s % 3600 // 60):02}:{int(s % 60):02},{round(s % 1 * 1000):03}'
     out = []
     for i, l in enumerate(concept['lines'], 1):
-        text = l.get('vo') or ' '.join(filter(None, [l['text'].replace('\n', ' '), l.get('sub')]))
+        text = l.get('srt') or l.get('vo') or ' '.join(filter(None, [l['text'].replace('\n', ' '), l.get('sub')]))
         out.append(f"{i}\n{ts(l['at'])} --> {ts(l['to'])}\n{text}\n")
     return '\n'.join(out)
 
