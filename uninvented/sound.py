@@ -163,7 +163,55 @@ def music(m, total):
     return x * env
 
 
-LIB = dict(whoosh=whoosh, clink=clink, smash=smash, click=click, ratchet=ratchet, thunder=thunder, shimmer=shimmer)
+def plip():
+    """One drop landing on wood."""
+    t = T(.22)
+    return norm(np.sin(2 * np.pi * (760 * t + 2600 * t ** 2)) * np.exp(-t * 34) + .5 * ping(t, 240, 60))
+
+
+def creak():
+    """Wood stretching: short knocks that speed up and slow down, ringing in the timber."""
+    t = T(2.0)
+    rate = 20 + 34 * np.sin(np.pi * t / 2.0) ** 2 + 7 * np.sin(2 * np.pi * 1.7 * t)
+    k = np.floor(np.cumsum(rate) / SR)
+    hit = np.diff(k, prepend=0) > 0
+    x = np.zeros(len(t))
+    x[hit] = rng.uniform(.3, 1, hit.sum())
+    q = T(.07)
+    ring = sum(g * np.sin(2 * np.pi * f * q) * np.exp(-q * d) for f, g, d in ((310, 1, 60), (720, .7, 80), (1340, .45, 110), (2300, .25, 160)))
+    return norm(np.convolve(x, ring)[:len(t)] * np.sin(np.pi * t / 2.0) ** .8)
+
+
+def rustle():
+    """Leaves unfolding: hundreds of dry little touches."""
+    d = 3.0
+    x = np.zeros(int(d * SR))
+    for _ in range(620):
+        s = int(d * SR * rng.beta(2, 2.4))
+        q = T(rng.uniform(.006, .035))
+        y = rng.standard_normal(len(q)) * np.sin(np.pi * q / q[-1]) * rng.uniform(.1, 1) ** 2
+        x[s:s + len(y)] += y[:max(0, len(x) - s)]
+    return norm(band(x, 1700, 9500))
+
+
+def pluck():
+    """A stalk letting go."""
+    t = T(.18)
+    return norm(band(rng.standard_normal(len(t)), 1200, 7000) * np.exp(-t * 190) + .8 * ping(t, 520, 70))
+
+
+def knock():
+    """Something small and soft landing on a seat, then two little bounces."""
+    t = T(.6)
+    x = np.zeros(len(t))
+    for at, g in ((0, 1), (.20, .30), (.27, .10)):
+        s = int(at * SR)
+        q = t[:len(t) - s]
+        x[s:] += g * (ping(q, 185, 42) + .5 * ping(q, 430, 70) + .2 * band(rng.standard_normal(len(q)), 500, 3000) * np.exp(-q * 160))
+    return norm(x)
+
+
+LIB = dict(whoosh=whoosh, clink=clink, smash=smash, click=click, ratchet=ratchet, thunder=thunder, shimmer=shimmer, plip=plip, creak=creak, rustle=rustle, pluck=pluck, knock=knock)
 
 
 def mix(concept, voice=()):

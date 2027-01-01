@@ -1,0 +1,247 @@
+{
+ "slug": "heartwood",
+ "number": 6,
+ "name": "HEARTWOOD",
+ "tagline": "One drop, and wood remembers being a tree.",
+ "seconds": 15.8,
+ "accent": "#e79aa6",
+ "look": "film",
+ "disclosure": "Fictional concept. Not a real product.",
+ "voice_speed": 0.9,
+ "reveal": 0.8,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "macro",
+   "place": "old apartment in spring",
+   "human": true
+  },
+  {
+   "at": 2.6,
+   "kind": "everyday",
+   "place": "old apartment in spring"
+  },
+  {
+   "at": 5.0,
+   "kind": "macro",
+   "place": "old apartment in spring"
+  },
+  {
+   "at": 7.4,
+   "kind": "everyday",
+   "place": "old apartment in spring"
+  },
+  {
+   "at": 10.0,
+   "kind": "macro",
+   "place": "old apartment in spring",
+   "human": true
+  },
+  {
+   "at": 12.3,
+   "kind": "everyday",
+   "place": "old apartment in spring"
+  }
+ ],
+ "lines": [
+  {
+   "at": 0.9,
+   "to": 2.45,
+   "text": "One drop.",
+   "vo": "One drop.",
+   "vo_at": 0.95
+  },
+  {
+   "at": 2.9,
+   "to": 4.95,
+   "text": "And the wood remembers.",
+   "vo": "And the wood remembers.",
+   "vo_at": 2.9
+  },
+  {
+   "at": 5.3,
+   "to": 7.2,
+   "text": "It was a tree once.",
+   "vo": "It was a tree once.",
+   "vo_at": 5.3
+  },
+  {
+   "at": 10.3,
+   "to": 12.1,
+   "text": "It still is.",
+   "vo": "It still is.",
+   "vo_at": 10.4
+  },
+  {
+   "at": 13.3,
+   "to": 15.8,
+   "title": true,
+   "text": "Heartwood",
+   "sub": "Uninvented No. 006",
+   "vo": "Heart wood. A concept.",
+   "vo_at": 13.65
+  }
+ ],
+ "events": [
+  {
+   "at": 0.44,
+   "sound": "plip",
+   "gain": 0.5
+  },
+  {
+   "at": 0.62,
+   "sound": "creak",
+   "gain": 0.16
+  },
+  {
+   "at": 0.9,
+   "sound": "rustle",
+   "gain": 0.07
+  },
+  {
+   "at": 2.5,
+   "sound": "creak",
+   "gain": 0.26
+  },
+  {
+   "at": 3.3,
+   "sound": "creak",
+   "gain": 0.18
+  },
+  {
+   "at": 3.0,
+   "sound": "rustle",
+   "gain": 0.14
+  },
+  {
+   "at": 5.0,
+   "sound": "shimmer",
+   "gain": 0.1
+  },
+  {
+   "at": 7.1,
+   "sound": "rustle",
+   "gain": 0.16
+  },
+  {
+   "at": 8.6,
+   "sound": "rustle",
+   "gain": 0.12
+  },
+  {
+   "at": 11.03,
+   "sound": "pluck",
+   "gain": 0.28
+  },
+  {
+   "at": 11.1,
+   "sound": "rustle",
+   "gain": 0.1
+  },
+  {
+   "at": 13.28,
+   "sound": "knock",
+   "gain": 0.42
+  }
+ ],
+ "ambience": [
+  {
+   "file": "birds",
+   "from_hz": 300,
+   "to_hz": 12000,
+   "points": [
+    [
+     0,
+     0.05
+    ],
+    [
+     2.6,
+     0.07
+    ],
+    [
+     4.9,
+     0.1
+    ],
+    [
+     5.1,
+     0.22
+    ],
+    [
+     7.3,
+     0.2
+    ],
+    [
+     7.5,
+     0.12
+    ],
+    [
+     10,
+     0.12
+    ],
+    [
+     12.3,
+     0.1
+    ],
+    [
+     15.8,
+     0.16
+    ]
+   ]
+  },
+  {
+   "file": "wind",
+   "from_hz": 150,
+   "to_hz": 2500,
+   "points": [
+    [
+     0,
+     0.03
+    ],
+    [
+     2.6,
+     0.05
+    ],
+    [
+     4.5,
+     0.1
+    ],
+    [
+     7.4,
+     0.14
+    ],
+    [
+     10,
+     0.07
+    ],
+    [
+     12.3,
+     0.06
+    ],
+    [
+     15.8,
+     0.05
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "drone",
+  "key": 50,
+  "start": 0.5,
+  "end": 15.6,
+  "gain": 0.36
+ },
+ "captions": {
+  "tiktok": "One drop, and the chair remembers it was a tree. 🌸🍒 What would you wake up first? HEARTWOOD, Uninvented No. 006. Fictional concept, 100% CGI.",
+  "instagram": "HEARTWOOD. One drop, and the wood remembers.\n\nAn old chair sprouts, blossoms and bears cherries, right there in the room. It was a tree once. It still is.\n\nUninvented No. 006. A fictional concept made in CGI, not a real product. What would you wake up first?",
+  "youtube_title": "A chair that remembers being a tree (fictional concept)",
+  "youtube": "One drop on an old wooden chair, and it grows again: leaves, blossom, and a cherry to pick. HEARTWOOD, Uninvented No. 006: a fictional product concept, made entirely in CGI."
+ },
+ "hashtags": [
+  "uninvented",
+  "productdesign",
+  "cgi",
+  "blender3d",
+  "cherryblossom"
+ ]
+}
