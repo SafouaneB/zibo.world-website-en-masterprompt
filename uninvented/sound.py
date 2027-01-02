@@ -211,7 +211,45 @@ def knock():
     return norm(x)
 
 
-LIB = dict(whoosh=whoosh, clink=clink, smash=smash, click=click, ratchet=ratchet, thunder=thunder, shimmer=shimmer, plip=plip, creak=creak, rustle=rustle, pluck=pluck, knock=knock)
+def crickets():
+    """A summer night: three field crickets, each with its own pitch and pace."""
+    t = T(16.0)
+    x = np.zeros(len(t))
+    for f, pace, ph, g in ((4150, 2.1, 0., 1.), (4480, 1.72, .4, .55), (3890, 2.43, .9, .35)):
+        beat = (t * pace + ph) % 1
+        pulse = np.clip(np.sin(2 * np.pi * np.minimum(beat / .42, 1) * 3.5), 0, 1) ** .7 * (beat < .42)
+        x += g * np.sin(2 * np.pi * (f + 25 * np.sin(2 * np.pi * .13 * t + ph)) * t) * pulse
+    return norm(x, .8)
+
+
+def hoot():
+    """A tawny owl, far off: one long note, then a shaking one."""
+    t = T(2.6)
+    f = 640 + 46 * np.sin(np.pi * np.clip(t / .8, 0, 1)) - 40 * np.clip((t - 1.25) / 1.2, 0, 1)
+    env = np.sin(np.pi * np.clip(t / .75, 0, 1)) ** .8 + np.sin(np.pi * np.clip((t - 1.2) / 1.25, 0, 1)) ** .7 * (.62 + .38 * np.sin(2 * np.pi * 9.5 * t))
+    a = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(a) + .16 * np.sin(2 * a)) * env
+    for d, g in ((.19, .34), (.37, .20), (.61, .10)):          # the far shore answers
+        s = int(d * SR)
+        x[s:] += g * x[:-s]
+    return norm(x, .8)
+
+
+def pullswitch():
+    """The little chain switch on an old lamp: a zip of beads, then the spring snaps over."""
+    t = T(.5)
+    x = np.zeros(len(t))
+    for i in range(7):
+        s = int((.02 + .030 * i) * SR)
+        q = t[:len(t) - s]
+        x[s:] += .16 * ping(q, 5200 + 340 * (i % 3), 260)
+    s = int(.34 * SR)
+    q = t[:len(t) - s]
+    x[s:] += band(rng.standard_normal(len(q)), 900, 7500) * np.exp(-q * 300) * 1.6 + ping(q, 1850, 90) * .5 + ping(q, 330, 60) * .7
+    return norm(x)
+
+
+LIB = dict(crickets=crickets, hoot=hoot, pullswitch=pullswitch, whoosh=whoosh, clink=clink, smash=smash, click=click, ratchet=ratchet, thunder=thunder, shimmer=shimmer, plip=plip, creak=creak, rustle=rustle, pluck=pluck, knock=knock)
 
 
 def mix(concept, voice=()):

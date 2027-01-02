@@ -209,15 +209,23 @@ def sleeve_mesh(arm, look):
     rows = []
     rng = np.random.default_rng(5)
     ph = rng.uniform(0, 6.28, 6)
+    centre, girth = [], []
+    for i in range(L):
+        s = .30 + 2.6 * i / (L - 1)
+        near = fore[np.abs(fore @ up - min(s, (fore @ up).max() - .05)) < .22]
+        centre.append(near.mean(0) - (near.mean(0) @ up) * up)
+        girth.append(np.linalg.norm(near - np.outer(near @ up, up) - centre[-1], axis=1).max())
+    if 'fold' in look:                    # the arm mesh is coarse; without this its rings show through as pleats
+        from scipy.ndimage import gaussian_filter1d
+        centre, girth = gaussian_filter1d(np.array(centre), 9, 0), gaussian_filter1d(np.array(girth), 9)
     for i in range(L):
         u = i / (L - 1)
         s = .30 + 2.6 * u
-        near = fore[np.abs(fore @ up - min(s, (fore @ up).max() - .05)) < .22]
-        c = near.mean(0) - (near.mean(0) @ up) * up
-        r = np.linalg.norm(near - np.outer(near @ up, up) - c, axis=1).max() * 1.0 + .055 + .05 * u
+        c, r = centre[i], girth[i] + .055 + .05 * u
         th = np.linspace(0, 2 * math.pi, N, endpoint=False)
         k = min(1, max(0, (s - .55) / .35))
         f = .016 * k * np.sin(s * 7 + 2.6 * np.sin(th + ph[0]) + ph[1]) * (1 + np.sin(th + ph[4])) / 2 + .012 * k * np.sin(s * 13 + 3.2 * np.sin(2 * th + ph[2]) + ph[5]) * (1 + np.sin(2 * th + ph[1])) / 2 + .008 * np.sin(3 * th + ph[3] + s * 3)
+        f *= look.get('fold', 1.)
         f += .012 * (s < .56) * (1 - ((s - .43) / .13) ** 2)
         rows.append(c + up * s + (r + f)[:, None] * (np.cos(th)[:, None] * e1 + np.sin(th)[:, None] * e2 * .86))
     inner = [x + (c - x) * .10 for x, c in ((rows[0], rows[0].mean(0)), (rows[6], rows[6].mean(0)))]

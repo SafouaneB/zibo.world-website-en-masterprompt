@@ -1,0 +1,192 @@
+{
+ "slug": "mooncord",
+ "number": 7,
+ "name": "MOONCORD",
+ "tagline": "A pull cord that switches the moon.",
+ "seconds": 16.0,
+ "accent": "#9db8e8",
+ "look": "film",
+ "disclosure": "Fictional concept. Not a real product.",
+ "voice_speed": 0.9,
+ "reveal": 0.9,
+ "cover_at": 4.0,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "macro",
+   "place": "jetty on a mountain lake at night",
+   "human": true
+  },
+  {
+   "at": 2.8,
+   "kind": "everyday",
+   "place": "jetty on a mountain lake at night"
+  },
+  {
+   "at": 5.3,
+   "kind": "macro",
+   "place": "jetty on a mountain lake at night"
+  },
+  {
+   "at": 7.7,
+   "kind": "everyday",
+   "place": "jetty on a mountain lake at night",
+   "human": true
+  },
+  {
+   "at": 10.5,
+   "kind": "macro",
+   "place": "jetty on a mountain lake at night",
+   "human": true
+  },
+  {
+   "at": 12.7,
+   "kind": "everyday",
+   "place": "jetty on a mountain lake at night"
+  }
+ ],
+ "lines": [
+  {
+   "at": 1.1,
+   "to": 2.65,
+   "text": "The moon has a switch.",
+   "vo": "The moon has a switch.",
+   "vo_at": 1.1500000000000001
+  },
+  {
+   "at": 3.1,
+   "to": 5.1,
+   "text": "It was always there.",
+   "vo": "It was always there.",
+   "vo_at": 3.15
+  },
+  {
+   "at": 5.55,
+   "to": 7.4,
+   "text": "Too bright? Pull again.",
+   "vo": "Too bright? Pull again.",
+   "vo_at": 5.6
+  },
+  {
+   "at": 8.95,
+   "to": 10.35,
+   "text": "Just a sliver.",
+   "vo": "Just a sliver.",
+   "vo_at": 9.0
+  },
+  {
+   "at": 10.75,
+   "to": 12.1,
+   "text": "And now, sleep.",
+   "vo": "And now, sleep.",
+   "vo_at": 10.7
+  },
+  {
+   "at": 13.4,
+   "to": 16.0,
+   "title": true,
+   "text": "Mooncord",
+   "sub": "Uninvented No. 007",
+   "vo": "Moon cord. A concept.",
+   "srt": "Mooncord. A concept.",
+   "vo_at": 13.6
+  }
+ ],
+ "events": [
+  {
+   "at": 0.46,
+   "sound": "pullswitch",
+   "gain": 0.34
+  },
+  {
+   "at": 6.21,
+   "sound": "pullswitch",
+   "gain": 0.34
+  },
+  {
+   "at": 8.41,
+   "sound": "pullswitch",
+   "gain": 0.34
+  },
+  {
+   "at": 11.91,
+   "sound": "pullswitch",
+   "gain": 0.34
+  },
+  {
+   "at": 0.82,
+   "sound": "shimmer",
+   "gain": 0.2
+  },
+  {
+   "at": 0.0,
+   "sound": "crickets",
+   "gain": 0.045
+  },
+  {
+   "at": 12.9,
+   "sound": "hoot",
+   "gain": 0.1
+  }
+ ],
+ "ambience": [
+  {
+   "file": "sea",
+   "from_hz": 150,
+   "to_hz": 3500,
+   "points": [
+    [
+     0,
+     0.05
+    ],
+    [
+     2.8,
+     0.1
+    ],
+    [
+     5.3,
+     0.07
+    ],
+    [
+     16,
+     0.08
+    ]
+   ]
+  },
+  {
+   "file": "wind",
+   "from_hz": 40,
+   "to_hz": 700,
+   "points": [
+    [
+     0,
+     0.05
+    ],
+    [
+     16,
+     0.06
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "drone",
+  "key": 45,
+  "start": 0.7,
+  "end": 15.8,
+  "gain": 0.36
+ },
+ "captions": {
+  "tiktok": "Somebody left the moon on. 🌙 Full, half or just a sliver: how do you sleep? MOONCORD, Uninvented No. 007. Fictional concept, 100% CGI.",
+  "instagram": "MOONCORD. A pull cord that switches the moon.\n\nOne pull for full. One for half. One for just a sliver. And a last one, for the stars.\n\nUninvented No. 007. A fictional concept made in CGI, not a real product. Who should turn it off tonight?",
+  "youtube_title": "A pull cord that switches off the moon (fictional concept)",
+  "youtube": "At the end of a jetty hangs a cord, and at the other end hangs the moon. Pull it for full, half, a sliver, or the whole Milky Way. MOONCORD, Uninvented No. 007: a fictional product concept, made entirely in CGI."
+ },
+ "hashtags": [
+  "uninvented",
+  "productdesign",
+  "cgi",
+  "blender3d",
+  "moon"
+ ]
+}
